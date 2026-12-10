@@ -1,0 +1,2293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>给你的圣诞惊喜 · 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Noto Serif SC"', '"Playfair Display"', 'Georgia', 'serif'],
+            display: ['"Playfair Display"', '"Noto Serif SC"', 'serif'],
+          },
+          colors: {
+            emeraldDeep: {
+              950: '#060D0A',
+              900: '#0B1712',
+              800: '#12261E',
+              700: '#1A382C',
+            },
+            foil: {
+              100: '#FFF2CC',
+              200: '#F8E3A8',
+              300: '#F3D08E',
+              400: '#D9AE62',
+              500: '#C89B54',
+            },
+            burgundy: {
+              600: '#B53334',
+              700: '#9E2A2B',
+              800: '#7D1E1F',
+              900: '#6E181A',
+            },
+            parchment: {
+              light: '#F9F2E2',
+              dark: '#EFE2C6',
+            },
+            ink: '#2C221E',
+            cream: '#F5EFE6',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --gold-grad: linear-gradient(120deg, #C89B54 0%, #FFF2CC 45%, #F3D08E 65%, #C89B54 100%);
+      --parchment-grad: linear-gradient(160deg, #F9F2E2 0%, #F4E9D2 52%, #EFE2C6 100%);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: radial-gradient(circle at 50% 15%, #163026 0%, #12261E 28%, #0B1712 68%, #060D0A 100%);
+      color: #F5EFE6;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      font-family: "Noto Serif SC", Georgia, serif;
+    }
+
+    /* 1. 奢华复古天鹅绒与纸张微噪点层 */
+    .velvet-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.05;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* 底部暖光壁炉呼吸晕染 */
+    @keyframes hearthFlicker {
+      0%, 100% { opacity: 0.72; transform: scale(1); }
+      35% { opacity: 0.92; transform: scale(1.04); }
+      70% { opacity: 0.78; transform: scale(0.98); }
+    }
+    .hearth-glow {
+      position: fixed;
+      bottom: -18vh;
+      left: 50%;
+      width: 135vw;
+      height: 55vh;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at 50% 80%, rgba(243, 208, 142, 0.22) 0%, rgba(158, 42, 43, 0.14) 38%, transparent 72%);
+      pointer-events: none;
+      z-index: 1;
+      animation: hearthFlicker 5.2s ease-in-out infinite;
+    }
+
+    /* 漂浮暖金散景光斑 Bokeh */
+    @keyframes bokehDrift {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.18; }
+      50% { transform: translate(14px, -22px) scale(1.18); opacity: 0.34; }
+    }
+    .bokeh-orb {
+      position: fixed;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 242, 204, 0.55) 0%, rgba(243, 208, 142, 0) 70%);
+      pointer-events: none;
+      z-index: 1;
+      animation: bokehDrift 9s ease-in-out infinite;
+    }
+
+    /* 香槟金烫金流光文字与边框 */
+    .foil-text {
+      background: var(--gold-grad);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: foilSweep 5.5s linear infinite;
+    }
+    @keyframes foilSweep {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    .luxury-card {
+      background: linear-gradient(155deg, rgba(22, 46, 36, 0.84) 0%, rgba(11, 23, 18, 0.9) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(243, 208, 142, 0.36);
+      box-shadow:
+        0 26px 65px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 242, 204, 0.22),
+        inset 0 0 28px rgba(243, 208, 142, 0.05);
+    }
+
+    /* 羊皮纸质感信纸 */
+    .parchment-paper {
+      background: var(--parchment-grad);
+      box-shadow:
+        0 28px 65px rgba(0, 0, 0, 0.68),
+        inset 0 0 38px rgba(180, 140, 82, 0.18),
+        0 0 0 1px rgba(200, 155, 84, 0.55);
+      position: relative;
+    }
+    .parchment-paper::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(200, 155, 84, 0.42);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    /* 视图切换动画 */
+    .step-view {
+      transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .step-hidden {
+      display: none !important;
+      opacity: 0;
+    }
+    .step-active {
+      display: flex !important;
+      animation: viewReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes viewReveal {
+      from { opacity: 0; transform: translateY(18px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* 顶部可点击圣诞挂饰阻尼摇摆 */
+    .ornament-item {
+      cursor: pointer;
+      transform-origin: top center;
+      transition: filter 0.25s ease;
+    }
+    .ornament-item:hover {
+      filter: drop-shadow(0 0 10px rgba(255, 242, 204, 0.65));
+    }
+    @keyframes gentleIdleSwing {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+    .idle-swing {
+      animation: gentleIdleSwing 4.2s ease-in-out infinite;
+    }
+    @keyframes dampedRingSwing {
+      0% { transform: rotate(0deg); }
+      15% { transform: rotate(22deg); }
+      32% { transform: rotate(-18deg); }
+      48% { transform: rotate(12deg); }
+      64% { transform: rotate(-7deg); }
+      80% { transform: rotate(3.5deg); }
+      100% { transform: rotate(0deg); }
+    }
+    .ringing-swing {
+      animation: dampedRingSwing 1.35s cubic-bezier(0.25, 0.6, 0.35, 1) !important;
+    }
+
+    @keyframes fairyTwinkle {
+      0%, 100% { opacity: 1; filter: drop-shadow(0 0 6px rgba(255, 242, 204, 0.95)); }
+      50% { opacity: 0.32; filter: drop-shadow(0 0 2px rgba(243, 208, 142, 0.25)); }
+    }
+    .fairy-bulb {
+      animation: fairyTwinkle 2.6s ease-in-out infinite;
+    }
+
+    /* 密码错误抖动 */
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-9px); }
+      40% { transform: translateX(9px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shakeError 0.42s ease-in-out;
+    }
+
+    /* 按钮流光呼吸 */
+    @keyframes goldBtnPulse {
+      0%, 100% { box-shadow: 0 8px 24px rgba(158, 42, 43, 0.45), 0 0 14px rgba(243, 208, 142, 0.22); }
+      50% { box-shadow: 0 10px 30px rgba(158, 42, 43, 0.6), 0 0 26px rgba(243, 208, 142, 0.52); }
+    }
+    .btn-luxury {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #8B2223 0%, #9E2A2B 50%, #6E181A 100%);
+      border: 1px solid rgba(243, 208, 142, 0.58);
+      animation: goldBtnPulse 3s ease-in-out infinite;
+    }
+    .btn-luxury::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(105deg, transparent, rgba(255, 242, 204, 0.28), transparent);
+      transform: skewX(-20deg);
+      animation: sheenSweep 4.2s ease-in-out infinite;
+    }
+    @keyframes sheenSweep {
+      0%, 65% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    /* 信封悬浮与 3D 翻盖 */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-float {
+      animation: floatSoft 3.8s ease-in-out infinite;
+    }
+    .envelope-scene {
+      perspective: 1200px;
+    }
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.8s cubic-bezier(0.38, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .envelope-opened .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    /* 段落逐行渐显 */
+    .letter-para {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .letter-para.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 拍立得 3D 翻转相框 */
+    .polaroid-3d {
+      perspective: 1100px;
+    }
+    .polaroid-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.78s cubic-bezier(0.34, 1.35, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+    .polaroid-flipped .polaroid-inner {
+      transform: rotateY(180deg);
+    }
+    .polaroid-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .polaroid-back {
+      transform: rotateY(180deg);
+    }
+
+    /* 优惠券 3D 翻牌与复古锯齿票券边 */
+    .coupon-perspective {
+      perspective: 1000px;
+    }
+    .coupon-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.72s cubic-bezier(0.34, 1.38, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+    .coupon-flipped .coupon-inner {
+      transform: rotateY(180deg);
+    }
+    .coupon-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 14px;
+    }
+    .coupon-front {
+      transform: rotateY(180deg);
+    }
+    .ticket-notch::before,
+    .ticket-notch::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #0D1C16;
+      transform: translateY(-50%);
+      z-index: 12;
+      box-shadow: inset 0 0 3px rgba(243, 208, 142, 0.35);
+    }
+    .ticket-notch::before { left: -7px; }
+    .ticket-notch::after { right: -7px; }
+
+    /* 全息烫金微光 */
+    .holo-shimmer {
+      background: linear-gradient(125deg, transparent 20%, rgba(255, 242, 204, 0.14) 45%, rgba(243, 208, 142, 0.25) 50%, transparent 75%);
+      background-size: 250% 250%;
+      animation: holoMove 4.5s ease-in-out infinite;
+    }
+    @keyframes holoMove {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes stampSlam {
+      0% { opacity: 0; transform: scale(2.2) rotate(-24deg); }
+      65% { opacity: 1; transform: scale(0.92) rotate(-11deg); }
+      100% { opacity: 1; transform: scale(1) rotate(-12deg); }
+    }
+    .stamp-anim {
+      animation: stampSlam 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+    }
+
+    @keyframes cardPopIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .stagger-card {
+      opacity: 0;
+      animation: cardPopIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 水晶球摇晃与内部动画 */
+    @keyframes globeWobble {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      16% { transform: rotate(-7.5deg) scale(1.025); }
+      36% { transform: rotate(7.5deg) scale(1.025); }
+      56% { transform: rotate(-4.5deg) scale(1.01); }
+      76% { transform: rotate(3deg) scale(1.005); }
+    }
+    .animate-wobble {
+      animation: globeWobble 0.65s ease-in-out;
+    }
+
+    @keyframes ferrisSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .ferris-wheel-spin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ferrisSpin 22s linear infinite;
+    }
+
+    @keyframes flameDance {
+      0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.92; }
+      50% { transform: scaleY(1.12) scaleX(0.92); opacity: 1; }
+    }
+    .flame-anim {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: flameDance 1.1s ease-in-out infinite;
+    }
+
+    @keyframes auroraWave {
+      0%, 100% { opacity: 0.55; transform: translateX(-5px) scaleY(1); }
+      50% { opacity: 0.95; transform: translateX(5px) scaleY(1.08); }
+    }
+    .aurora-anim {
+      animation: auroraWave 4.5s ease-in-out infinite;
+    }
+
+    @keyframes fireworkPulse {
+      0%, 100% { transform: scale(0.84); opacity: 0.65; }
+      50% { transform: scale(1.14); opacity: 1; }
+    }
+    .fw-burst {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: fireworkPulse 1.6s ease-in-out infinite;
+    }
+
+    .globe-scene-wrap {
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+
+<body class="relative min-h-[100dvh] flex flex-col">
+
+  <!-- 背景氛围层：暖炉微光 + 漂浮散景光斑 + 天鹅绒微噪点 -->
+  <div class="hearth-glow"></div>
+  <div class="bokeh-orb w-28 h-28 top-[18%] left-[8%]" style="animation-delay: 0s;"></div>
+  <div class="bokeh-orb w-20 h-20 top-[52%] right-[6%]" style="animation-delay: 2.2s;"></div>
+  <div class="bokeh-orb w-32 h-32 bottom-[14%] left-[12%]" style="animation-delay: 4.5s;"></div>
+  <div class="velvet-grain"></div>
+
+  <!-- 交互式环境飘雪 + 滑动微风 + 点击星尘 Canvas -->
+  <canvas id="ambientSnowCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+  <!-- 点击火花与终极全屏烟花 Canvas -->
+  <canvas id="fxCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-[55]"></canvas>
+
+  <!-- 顶部可点击互动松枝花环 + 挂球金铃（封面常驻，点哪颗哪颗响） -->
+  <div id="interactiveGarland" class="fixed top-0 left-0 right-0 z-30 max-w-md mx-auto pointer-events-none">
+    <svg class="w-full h-32 overflow-visible" viewBox="0 0 400 132" preserveAspectRatio="xMidYMin slice">
+      <!-- 垂坠松枝花环 -->
+      <path d="M-12,0 Q100,40 200,15 Q300,40 412,0" fill="none" stroke="#153A2A" stroke-width="18" stroke-linecap="round" />
+      <path d="M-12,3 Q100,44 200,18 Q300,44 412,3" fill="none" stroke="#225740" stroke-width="9" stroke-dasharray="10 6" stroke-linecap="round" />
+      <!-- 金色灯串导线 -->
+      <path d="M-10,6 Q100,48 200,20 Q300,48 410,6" fill="none" stroke="#F3D08E" stroke-width="1.2" opacity="0.55" />
+
+      <!-- 闪烁暖光小彩灯 -->
+      <circle cx="34" cy="20" r="3.6" fill="#FFF2CC" class="fairy-bulb" style="animation-delay:0s" />
+      <circle cx="92" cy="34" r="3.8" fill="#F3D08E" class="fairy-bulb" style="animation-delay:0.4s" />
+      <circle cx="148" cy="30" r="3.4" fill="#B53334" class="fairy-bulb" style="animation-delay:0.8s" />
+      <circle cx="200" cy="20" r="4" fill="#FFF2CC" class="fairy-bulb" style="animation-delay:0.2s" />
+      <circle cx="252" cy="30" r="3.4" fill="#B53334" class="fairy-bulb" style="animation-delay:1.0s" />
+      <circle cx="308" cy="34" r="3.8" fill="#F3D08E" class="fairy-bulb" style="animation-delay:0.6s" />
+      <circle cx="366" cy="20" r="3.6" fill="#FFF2CC" class="fairy-bulb" style="animation-delay:1.2s" />
+
+      <!-- 左侧可点击酒红圣诞球 -->
+      <g class="ornament-item idle-swing pointer-events-auto" data-note="523.25" style="transform-origin: 62px 28px;">
+        <line x1="62" y1="28" x2="62" y2="62" stroke="#F3D08E" stroke-width="1.3" />
+        <rect x="57" y="60" width="10" height="5" rx="1.5" fill="#F3D08E" />
+        <circle cx="62" cy="79" r="15" fill="#9E2A2B" stroke="#F3D08E" stroke-width="1.3" />
+        <path d="M49,79 Q62,72 75,79" fill="none" stroke="#FFF2CC" stroke-width="1.3" opacity="0.85" />
+        <circle cx="56" cy="73" r="3.2" fill="#FFF2CC" opacity="0.4" />
+      </g>
+
+      <!-- 中央可点击圣诞金铃 -->
+      <g class="ornament-item idle-swing pointer-events-auto" data-note="659.25" style="transform-origin: 200px 20px; animation-delay: 0.6s;">
+        <line x1="200" y1="20" x2="200" y2="42" stroke="#F3D08E" stroke-width="1.3" />
+        <path d="M200,42 C191,42 188,51 185,60 L215,60 C212,51 209,42 200,42 Z" fill="url(#bellGold)" stroke="#C89B54" stroke-width="1.1" />
+        <defs>
+          <linearGradient id="bellGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFF2CC" />
+            <stop offset="55%" stop-color="#F3D08E" />
+            <stop offset="100%" stop-color="#C89B54" />
+          </linearGradient>
+        </defs>
+        <circle cx="200" cy="63" r="3.2" fill="#C89B54" />
+        <circle cx="200" cy="42" r="3.2" fill="#9E2A2B" />
+      </g>
+
+      <!-- 右侧可点击香槟金圣诞球 -->
+      <g class="ornament-item idle-swing pointer-events-auto" data-note="783.99" style="transform-origin: 338px 28px; animation-delay: 1.1s;">
+        <line x1="338" y1="28" x2="338" y2="60" stroke="#F3D08E" stroke-width="1.3" />
+        <rect x="333" y="58" width="10" height="5" rx="1.5" fill="#C89B54" />
+        <circle cx="338" cy="76" r="14" fill="#D9AE62" stroke="#FFF2CC" stroke-width="1.2" />
+        <path d="M326,76 Q338,83 350,76" fill="none" stroke="#9E2A2B" stroke-width="1.5" opacity="0.8" />
+        <circle cx="333" cy="70" r="3" fill="#FFFFFF" opacity="0.48" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- 极简顶部导航栏（解锁后显示：3步进度 + 八音盒开关） -->
+  <header id="topNav" class="hidden fixed top-0 left-0 right-0 z-40 px-4 pt-3 pb-2.5 flex items-center justify-between bg-gradient-to-b from-emeraldDeep-950/90 via-emeraldDeep-950/55 to-transparent" style="padding-top: max(0.85rem, env(safe-area-inset-top));">
+    <nav class="flex items-center gap-2" aria-label="步骤进度">
+      <button type="button" data-step-nav="1" class="step-pill px-2.5 py-1 rounded-full text-[11px] tracking-wider border transition-all">1 信件</button>
+      <button type="button" data-step-nav="2" class="step-pill px-2.5 py-1 rounded-full text-[11px] tracking-wider border transition-all">2 礼券</button>
+      <button type="button" data-step-nav="3" class="step-pill px-2.5 py-1 rounded-full text-[11px] tracking-wider border transition-all">3 水晶球</button>
+    </nav>
+
+    <button id="musicToggleBtn" type="button" aria-label="开关圣诞八音盒" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emeraldDeep-800/85 border border-foil-300/45 text-foil-200 text-[11px] backdrop-blur-md shadow-lg transition active:scale-95">
+      <span id="musicIconSpan" class="inline-flex">🎵</span>
+      <span id="musicLabel">八音盒</span>
+    </button>
+  </header>
+
+  <!-- 主内容容器 -->
+  <main class="relative z-20 flex-1 w-full max-w-md mx-auto flex flex-col justify-center px-5 py-6">
+
+    <!-- ================================================================
+         COVER / UNLOCK SCREEN: 复古圣诞封面 & 小暗号
+    ================================================================ -->
+    <section id="stepGate" class="step-view step-active flex-col items-center justify-center min-h-[100dvh] w-full relative py-14">
+
+      <!-- 底部雪夜松林与暖光小屋剪影 -->
+      <div class="fixed bottom-0 left-0 right-0 z-0 pointer-events-none max-w-md mx-auto opacity-90">
+        <svg class="w-full h-32" viewBox="0 0 400 128" preserveAspectRatio="none">
+          <path d="M0,88 Q105,60 205,82 T400,76 L400,128 L0,128 Z" fill="#0D2018" />
+          <path d="M0,102 Q140,80 265,98 T400,92 L400,128 L0,128 Z" fill="#132D22" />
+          <!-- 松树群 -->
+          <g fill="#08140F">
+            <polygon points="34,42 14,96 54,96" />
+            <polygon points="74,58 58,98 90,98" />
+            <polygon points="328,50 310,96 346,96" />
+            <polygon points="366,38 344,96 388,96" />
+          </g>
+          <!-- 远景暖光小木屋 -->
+          <g transform="translate(178, 72)">
+            <rect x="0" y="10" width="38" height="22" fill="#0A1711" />
+            <polygon points="-5,11 19,-4 43,11" fill="#08120D" />
+            <rect x="8" y="16" width="8" height="8" rx="1" fill="#F3D08E" class="fairy-bulb" />
+            <rect x="22" y="16" width="8" height="8" rx="1" fill="#F3D08E" class="fairy-bulb" style="animation-delay:0.5s" />
+          </g>
+          <circle cx="34" cy="40" r="2.2" fill="#FFF2CC" class="fairy-bulb" />
+          <circle cx="366" cy="36" r="2.2" fill="#FFF2CC" class="fairy-bulb" style="animation-delay:0.8s" />
+        </svg>
+      </div>
+
+      <!-- 奢华天鹅绒烫金邀请函卡片（支持指针微倾斜） -->
+      <div id="gateCard" class="luxury-card w-full rounded-[28px] p-7 pt-10 text-center relative z-30 transition-transform duration-200 ease-out">
+        <!-- 顶部金色圣诞花环徽章 -->
+        <div class="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-emeraldDeep-900 border-2 border-foil-300/80 flex items-center justify-center shadow-[0_0_28px_rgba(243,208,142,0.42)]">
+          <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="21" stroke="#1E4D39" stroke-width="7.5" />
+            <circle cx="32" cy="32" r="21" stroke="#F3D08E" stroke-width="1.3" stroke-dasharray="3 4" />
+            <path d="M32,13 L21,8 L23,18 Z" fill="#9E2A2B" />
+            <path d="M32,13 L43,8 L41,18 Z" fill="#9E2A2B" />
+            <circle cx="32" cy="13" r="3" fill="#FFF2CC" />
+            <circle cx="19" cy="44" r="2.6" fill="#B53334" />
+            <circle cx="45" cy="44" r="2.6" fill="#B53334" />
+            <circle cx="32" cy="53" r="2.4" fill="#F3D08E" />
+          </svg>
+        </div>
+
+        <!-- 四角冬青红果点缀 -->
+        <svg class="absolute top-3.5 left-3.5 w-7 h-7 opacity-85 pointer-events-none" viewBox="0 0 32 32" fill="none">
+          <path d="M4,4 Q15,4 17,15 Q6,15 4,4 Z" fill="#21553E" />
+          <path d="M4,18 Q13,14 14,25 Q6,25 4,18 Z" fill="#183F2E" />
+          <circle cx="15" cy="14" r="2.6" fill="#9E2A2B" />
+          <circle cx="11" cy="17" r="2.1" fill="#B53334" />
+        </svg>
+        <svg class="absolute top-3.5 right-3.5 w-7 h-7 opacity-85 pointer-events-none -scale-x-100" viewBox="0 0 32 32" fill="none">
+          <path d="M4,4 Q15,4 17,15 Q6,15 4,4 Z" fill="#21553E" />
+          <path d="M4,18 Q13,14 14,25 Q6,25 4,18 Z" fill="#183F2E" />
+          <circle cx="15" cy="14" r="2.6" fill="#9E2A2B" />
+          <circle cx="11" cy="17" r="2.1" fill="#B53334" />
+        </svg>
+
+        <p class="font-display text-[11px] uppercase tracking-[0.3em] foil-text font-semibold mt-1">
+          MERRY CHRISTMAS · 2026
+        </p>
+        <h1 class="font-serif text-[26px] font-bold text-cream tracking-wide mt-2">
+          专属于你的圣诞惊喜
+        </h1>
+        <p class="text-xs text-foil-200/75 mt-1.5 tracking-widest">
+          快快输入暗号开启吧
+        </p>
+
+        <div class="my-4 flex items-center justify-center gap-3 opacity-60">
+          <span class="h-px w-12 bg-gradient-to-r from-transparent to-foil-300"></span>
+          <span class="text-foil-300 text-xs">✦</span>
+          <span class="h-px w-12 bg-gradient-to-l from-transparent to-foil-300"></span>
+        </div>
+
+        <!-- 可折叠/点击翻转的小暗号提示印章 -->
+        <div class="mb-4 flex flex-col items-center">
+          <button id="hintToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emeraldDeep-950/70 border border-foil-300/35 text-[11px] text-foil-200 hover:border-foil-300/70 transition active:scale-95">
+            <span>🔍</span>
+            <span>查看小暗号提示</span>
+          </button>
+          <div id="hintRevealBox" class="hidden mt-2.5 px-3.5 py-2 rounded-xl bg-foil-300/10 border border-foil-300/30 text-xs text-foil-100 leading-relaxed transition-all">
+            <!-- 由 CONFIG.passcodeHint 填充 -->
+          </div>
+        </div>
+
+        <form id="passcodeForm" class="space-y-4">
+          <div class="relative">
+            <input
+              id="passcodeInput"
+              type="text"
+              autocomplete="off"
+              placeholder="输入专属小暗号..."
+              class="w-full px-4 py-3.5 rounded-2xl bg-emeraldDeep-950/85 border border-foil-300/40 text-center text-base tracking-[0.22em] text-cream placeholder:text-cream/35 placeholder:tracking-normal focus:outline-none focus:border-foil-300 focus:shadow-[0_0_18px_rgba(243,208,142,0.22)] transition"
+            />
+          </div>
+
+          <button type="submit" class="btn-luxury w-full py-3.5 rounded-2xl text-cream font-semibold text-sm tracking-[0.2em] transition active:scale-[0.98]">
+            ✨ 开启圣诞冬夜
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STEP 1: 触感火漆印信封 + 羊皮纸情书 + 可3D翻转拍立得
+    ================================================================ -->
+    <section id="step1" class="step-view step-hidden flex-col items-center justify-center min-h-[86dvh] pt-14 pb-6 w-full">
+
+      <!-- 未拆封信封状态 -->
+      <div id="envelopeContainer" class="w-full flex flex-col items-center justify-center">
+        <p class="font-serif text-foil-300 text-xs tracking-[0.28em] mb-6 opacity-90">FIRST GIFT · 冬夜来信</p>
+
+        <div id="envelopeBox" class="envelope-scene animate-float relative w-full max-w-[325px] h-[225px] select-none">
+          <div class="relative w-full h-full rounded-2xl bg-gradient-to-br from-[#8F2425] via-[#7A1D1E] to-[#5B1314] shadow-[0_26px_60px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(255,242,204,0.25)] border border-foil-300/55 overflow-hidden">
+            <!-- 信封金线折痕 -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 325 225" preserveAspectRatio="none">
+              <polyline points="0,225 128,112" fill="none" stroke="#F3D08E" stroke-width="1" opacity="0.35" />
+              <polyline points="325,225 197,112" fill="none" stroke="#F3D08E" stroke-width="1" opacity="0.35" />
+            </svg>
+
+            <!-- 3D 信封上盖 -->
+            <div class="envelope-flap absolute top-0 left-0 right-0 h-[130px] z-20 pointer-events-none">
+              <svg class="w-full h-full drop-shadow-lg" viewBox="0 0 325 130" preserveAspectRatio="none">
+                <polygon points="0,0 162.5,125 325,0" fill="#9E2A2B" stroke="#F3D08E" stroke-width="1.1" stroke-opacity="0.55" />
+              </svg>
+            </div>
+
+            <!-- 收件人标注 -->
+            <div class="absolute bottom-4 left-5 z-10 text-left">
+              <p class="font-display italic text-[11px] text-foil-200/70">To My Dearest Joanne</p>
+              <p id="envelopeGfName" class="font-serif text-lg font-bold text-foil-100 tracking-wider"></p>
+            </div>
+
+            <!-- 可轻点或长按充能的浮雕火漆印 -->
+            <button
+              id="waxSealBtn"
+              type="button"
+              aria-label="轻点或长按火漆印拆封信件"
+              class="absolute top-[116px] left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-20 h-20 flex items-center justify-center focus:outline-none cursor-pointer transition-transform active:scale-95"
+            >
+              <!-- 长按金色能量进度环 -->
+              <svg class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="35" fill="none" stroke="rgba(243,208,142,0.22)" stroke-width="2.5" />
+                <circle id="waxProgressRing" cx="40" cy="40" r="35" fill="none" stroke="#FFF2CC" stroke-width="3" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="220" />
+              </svg>
+              <!-- 立体酒红火漆本体 -->
+              <div class="w-16 h-16 rounded-full bg-gradient-to-br from-burgundy-600 via-burgundy-700 to-burgundy-900 border-[3px] border-burgundy-900 shadow-[0_6px_20px_rgba(0,0,0,0.6),inset_0_2px_5px_rgba(255,242,204,0.3)] flex items-center justify-center">
+                <div class="w-11 h-11 rounded-full border border-foil-300/50 flex items-center justify-center">
+                  <svg class="w-5 h-5 text-foil-100 drop-shadow" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <p class="mt-7 text-xs tracking-[0.18em] text-foil-300/90 animate-pulse">
+          轻点或长按火漆印 · 感受温度拆封
+        </p>
+      </div>
+
+      <!-- 拆封后的羊皮纸情书 -->
+      <div id="letterContainer" class="hidden w-full flex-col items-center">
+        <article id="letterPaper" class="parchment-paper w-full rounded-3xl text-ink p-6 sm:p-7">
+          <div class="flex items-center justify-between border-b border-ink/10 pb-3 mb-5">
+            <span class="font-display text-xs tracking-[0.2em] text-burgundy-700 font-bold">DEC 25 · 2026</span>
+            <span class="text-[11px] text-ink/50">轻点信纸可快速展开全文</span>
+          </div>
+
+          <!-- 粘贴在信纸上的互动拍立得（点击可放大并 3D 翻转看背面秘密） -->
+          <div class="relative mx-auto mb-6 w-52">
+            <!-- 半透明金色和纸胶带 -->
+            <div class="absolute -top-2.5 left-1/2 -translate-x-1/2 w-16 h-5 rounded-sm z-20 -rotate-2 bg-foil-300/65 shadow-sm backdrop-blur-[1px]"></div>
+            <button id="letterPolaroidBtn" type="button" class="w-full bg-[#FFFDF9] p-2.5 pb-6 rounded-[3px] shadow-[0_12px_28px_rgba(44,34,30,0.24)] -rotate-2 hover:rotate-0 transition-transform duration-300 text-left cursor-pointer relative z-10">
+              <div id="letterPhotoSlot" class="w-full aspect-[4/3] bg-emeraldDeep-900 rounded-[2px] overflow-hidden flex items-center justify-center"></div>
+              <p id="letterPhotoCaption" class="mt-2 text-center text-[11px] tracking-wider text-ink/75"></p>
+              <span class="block text-center text-[10px] text-burgundy-700/80 mt-0.5">↻ 点击翻转查看背面秘密</span>
+            </button>
+          </div>
+
+          <h2 id="letterTitleEl" class="font-serif text-xl font-bold text-burgundy-700 mb-3"></h2>
+          <div id="letterBodyEl" class="font-serif text-[15px] leading-[1.92] text-ink/90 space-y-3.5"></div>
+
+          <div class="mt-6 pt-4 border-t border-ink/10 flex items-end justify-between">
+            <span class="text-[11px] text-ink/50">❄ 朝朝日日 · 岁岁年年 ❄</span>
+            <div class="text-right">
+              <p class="text-xs text-ink/60">圣诞快乐，不止圣诞</p>
+              <p id="letterSignEl" class="font-serif text-lg font-bold text-burgundy-700 mt-0.5"></p>
+            </div>
+          </div>
+        </article>
+
+        <button id="toStep2Btn" type="button" class="btn-luxury mt-6 w-full py-3.5 rounded-2xl text-cream font-semibold text-sm tracking-widest transition active:scale-[0.98]">
+          收下信件 · 查看属于你的圣诞礼物 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STEP 2: 6 张奢华复古盲盒礼券
+    ================================================================ -->
+    <section id="step2" class="step-view step-hidden flex-col items-center justify-start min-h-[86dvh] pt-14 pb-6 w-full">
+      <div class="text-center mb-4">
+        <p class="font-display text-[11px] uppercase tracking-[0.25em] foil-text font-semibold">LUXURY GIFT TICKETS</p>
+        <h2 class="font-serif text-2xl font-bold text-cream mt-1">信里藏着的 6 张特权礼券</h2>
+        <p class="text-xs text-cream/70 mt-1">点击翻开盲盒 · 再点已翻开的券可 3D 赏玩与一键兑换</p>
+      </div>
+
+      <!-- 2×3 复古票券网格 -->
+      <div id="couponGrid" class="w-full grid grid-cols-2 gap-3.5 my-2"></div>
+
+      <!-- 底部进度与操作区 -->
+      <div class="w-full mt-5 flex flex-col items-center gap-3">
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <div class="px-3.5 py-1.5 rounded-full bg-emeraldDeep-800/85 border border-foil-300/30 text-xs text-foil-200">
+            已拆开 <strong id="flippedCountText" class="text-foil-100">0 / 6</strong> 张
+          </div>
+          <button id="flipAllBtn" type="button" class="px-3 py-1.5 rounded-full bg-emeraldDeep-800/70 border border-foil-300/30 text-xs text-foil-200 hover:bg-emeraldDeep-700 transition active:scale-95">
+            一键全部拆开
+          </button>
+          <button id="openWalletStep2Btn" type="button" class="px-3 py-1.5 rounded-full bg-burgundy-800/80 border border-foil-300/40 text-xs text-foil-100 transition active:scale-95">
+            查看全部卡包（截图）
+          </button>
+        </div>
+
+        <button id="toStep3Btn" type="button" class="w-full py-3.5 rounded-2xl bg-emeraldDeep-800/90 border border-foil-300/45 text-foil-200 font-semibold text-sm tracking-widest shadow-lg transition-all duration-300 active:scale-[0.98]">
+          去摇一摇圣诞水晶球 →
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         STEP 3: 7 套动态场景 · 物理落雪圣诞水晶球
+    ================================================================ -->
+    <section id="step3" class="step-view step-hidden flex-col items-center justify-center min-h-[86dvh] pt-14 pb-6 w-full">
+      <div class="text-center mb-2">
+        <p class="font-display text-[11px] uppercase tracking-[0.25em] foil-text font-semibold">CRYSTAL SNOW GLOBE</p>
+        <h2 class="font-serif text-2xl font-bold text-cream mt-1">专属圣诞水晶球</h2>
+        <div class="mt-2 flex flex-wrap items-center justify-center gap-2">
+          <span id="globeSceneBadge" class="px-3 py-1 rounded-full bg-burgundy-800/85 border border-foil-300/45 text-[11px] text-foil-100 tracking-wide">
+            初雪圣诞树与红围巾雪人
+          </span>
+          <span class="px-3 py-1 rounded-full bg-emeraldDeep-800/85 border border-foil-300/30 text-[11px] text-foil-200">
+            祝福 <strong id="globeCountText" class="text-foil-100">0 / 7</strong>
+          </span>
+        </div>
+      </div>
+
+      <!-- 水晶球主体（支持点击、摩擦玻璃、手机摇一摇） -->
+      <div class="relative my-3 flex flex-col items-center">
+        <div id="globeWrapper" class="relative flex flex-col items-center">
+          <!-- 玻璃球体 -->
+          <div
+            id="globeSphere"
+            role="button"
+            tabindex="0"
+            aria-label="点击或摩擦圣诞水晶球"
+            class="relative w-64 h-64 rounded-full overflow-hidden border-[3px] border-foil-200/55 shadow-[0_0_55px_rgba(243,208,142,0.22),inset_0_0_32px_rgba(255,255,255,0.24)] bg-gradient-to-b from-[#0A1E2B] via-[#12303D] to-[#1A4346] cursor-pointer touch-none transition-shadow duration-500"
+          >
+            <!-- 7 套动态 SVG 场景容器 -->
+            <div id="globeSceneContainer" class="globe-scene-wrap absolute inset-0 w-full h-full"></div>
+
+            <!-- 球内 120+ 物理飘雪 Canvas -->
+            <canvas id="globeSnowCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+            <!-- 多层玻璃高光与底部焦散光晕 -->
+            <div class="absolute top-3.5 left-6 w-16 h-7 rounded-full bg-white/30 -rotate-[32deg] blur-[1.5px] pointer-events-none z-20"></div>
+            <div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-40 h-8 rounded-full bg-foil-100/20 blur-md pointer-events-none z-20"></div>
+            <div class="absolute inset-0 rounded-full shadow-[inset_0_-20px_30px_rgba(6,13,10,0.68),inset_0_2px_10px_rgba(255,242,204,0.28)] pointer-events-none z-20"></div>
+          </div>
+
+          <!-- 雕花胡桃木与拉丝黄铜底座 + 7颗互动宝石 -->
+          <div id="globeBase" class="mx-auto -mt-4 w-56 rounded-b-2xl rounded-t-lg bg-gradient-to-b from-[#4E2814] via-[#361A0C] to-[#1F0D05] border-t-2 border-foil-300/70 shadow-[0_16px_32px_rgba(0,0,0,0.65)] px-3 pt-2.5 pb-3 flex flex-col items-center relative z-30 transition-shadow duration-500">
+            <span class="px-3.5 py-0.5 rounded bg-gradient-to-r from-foil-500 via-foil-100 to-foil-500 text-emeraldDeep-950 font-display font-bold text-[10px] tracking-[0.22em] shadow-inner">
+              2026 CHRISTMAS
+            </span>
+            <!-- 7 颗可点击切换已解锁场景的宝石 -->
+            <div id="pedestalGems" class="mt-2.5 flex items-center justify-center gap-2">
+              <!-- 由 JS 渲染 1..7 宝石 -->
+            </div>
+          </div>
+        </div>
+
+        <p class="mt-2.5 text-[11px] tracking-wider text-foil-200/80 text-center">
+          轻点、摩擦玻璃球或摇一摇手机 ✨
+        </p>
+      </div>
+
+      <!-- 磨砂祝福小卡片 -->
+      <div class="w-full mt-4 min-h-[112px] flex items-center justify-center">
+        <div id="blessingCard" class="luxury-card w-full rounded-2xl p-5 text-center transition-all duration-300">
+          <p id="blessingIndexLabel" class="text-[11px] tracking-[0.22em] text-foil-300/85 mb-1.5">冬夜心愿</p>
+          <p id="blessingText" class="font-serif text-[15px] leading-relaxed text-cream">
+            轻点或摩擦水晶球，看看漫天雪花里为你藏了哪 7 份圣诞祝福吧 ❄
+          </p>
+        </div>
+      </div>
+
+      <!-- 解锁第 7 次后的重看入口 -->
+      <button id="reopenFinaleBtn" type="button" class="hidden mt-4 px-5 py-2.5 rounded-full bg-burgundy-700/90 border border-foil-300/55 text-xs text-foil-100 tracking-wider shadow-lg active:scale-95">
+        🎆 再次查看第七次终极祝福与烟花
+      </button>
+    </section>
+
+  </main>
+
+  <!-- ================================================================
+       MODAL 1: 拍立得 3D 翻转赏玩弹窗
+  ================================================================ -->
+  <div id="polaroidModal" class="fixed inset-0 z-50 hidden items-center justify-center p-6 bg-black/80 backdrop-blur-md">
+    <div class="w-full max-w-[300px] flex flex-col items-center">
+      <div id="polaroidFlipBox" class="polaroid-3d w-full aspect-[3/3.7] cursor-pointer">
+        <div class="polaroid-inner">
+          <!-- 正面：合照 -->
+          <div class="polaroid-face bg-[#FFFDF9] p-3.5 pb-10 rounded-md shadow-2xl flex flex-col">
+            <div id="modalPolaroidPhoto" class="w-full flex-1 bg-emeraldDeep-900 rounded-[2px] overflow-hidden flex items-center justify-center"></div>
+            <p id="modalPolaroidCaption" class="mt-3 text-center font-serif text-xs tracking-widest text-ink/80"></p>
+          </div>
+          <!-- 背面：手写秘密 -->
+          <div class="polaroid-face polaroid-back parchment-paper rounded-md p-6 flex flex-col items-center justify-center text-center text-ink">
+            <span class="text-2xl mb-3">💌</span>
+            <p class="text-[11px] tracking-[0.25em] text-burgundy-700 font-semibold mb-3">SECRET NOTE</p>
+            <p id="modalPolaroidBackNote" class="font-serif text-base leading-relaxed text-ink/90"></p>
+            <span class="mt-5 text-xs text-ink/50">—— 轻点翻回正面 ——</span>
+          </div>
+        </div>
+      </div>
+      <p class="mt-4 text-xs text-foil-200/85 tracking-wider">轻点相片即可 3D 翻转查看背面悄悄话</p>
+      <button id="closePolaroidModalBtn" type="button" class="mt-4 px-6 py-2 rounded-full bg-emeraldDeep-800 border border-foil-300/40 text-xs text-foil-100">
+        收起相片
+      </button>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       MODAL 2: 奢华礼券 3D 赏玩与一键兑换弹窗
+  ================================================================ -->
+  <div id="ticketDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-5 bg-black/80 backdrop-blur-md">
+    <div class="w-full max-w-sm flex flex-col items-center">
+      <div id="tiltTicketCard" class="parchment-paper ticket-notch w-full rounded-2xl p-6 text-ink relative overflow-hidden transition-transform duration-150 ease-out">
+        <!-- 动态高光层 -->
+        <div id="ticketGlare" class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200" style="background: radial-gradient(circle at 50% 50%, rgba(255,242,204,0.65), transparent 60%);"></div>
+
+        <div class="relative z-10">
+          <div class="flex items-center justify-between text-xs text-burgundy-700 font-semibold">
+            <span id="detailCode" class="font-display tracking-widest">NO.01</span>
+            <span id="detailTag" class="px-2.5 py-0.5 rounded-full bg-burgundy-700/10 border border-burgundy-700/25 text-[11px]">特权限定</span>
+          </div>
+
+          <div class="my-5 text-center">
+            <div id="detailIcon" class="text-4xl mb-2">✨</div>
+            <h3 id="detailTitle" class="font-serif text-2xl font-bold text-burgundy-700">万能券</h3>
+            <p id="detailSubtitle" class="text-xs font-semibold text-ink/70 mt-1 tracking-widest">做什么都可以</p>
+          </div>
+
+          <p id="detailDesc" class="text-sm leading-relaxed text-ink/85 text-center bg-ink/[0.03] rounded-xl p-3.5 border border-ink/10"></p>
+
+          <div class="mt-5 flex items-center justify-between text-[11px] text-ink/55 border-t border-dashed border-ink/20 pt-3">
+            <span>永久有效 · 随时兑现</span>
+            <span id="detailRedeemedBadge" class="hidden font-bold text-burgundy-700">✓ 已召唤兑现 ♥</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-3 text-[11px] text-foil-200/75">滑动礼券可感受 3D 烫金光泽</p>
+
+      <div class="w-full mt-4 space-y-2.5">
+        <button id="copyRedeemBtn" type="button" class="btn-luxury w-full py-3.5 rounded-2xl text-cream text-sm font-semibold tracking-wider">
+          复制兑换暗号发给你 💌
+        </button>
+        <button id="closeTicketDetailBtn" type="button" class="w-full py-2.5 rounded-2xl bg-emeraldDeep-800/90 border border-foil-300/30 text-xs text-foil-200">
+          返回礼券列表
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       MODAL 3: 6 张礼券卡包汇总视图（方便一键截图）
+  ================================================================ -->
+  <div id="walletModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emeraldDeep-950/92 backdrop-blur-md">
+    <div class="w-full max-w-md rounded-3xl bg-emeraldDeep-900 border border-foil-300/45 p-5 shadow-2xl max-h-[90dvh] overflow-y-auto no-scrollbar">
+      <div class="flex items-center justify-between border-b border-foil-300/20 pb-3 mb-4">
+        <div>
+          <h3 class="font-serif text-lg font-bold text-foil-200">我的专属圣诞卡包</h3>
+          <p class="text-[11px] text-cream/65 mt-0.5">干净排版 · 可直接截图保存，随时向我兑现 ♥</p>
+        </div>
+        <button id="closeWalletBtn" type="button" aria-label="关闭卡包" class="w-8 h-8 rounded-full bg-emeraldDeep-800 text-foil-200 flex items-center justify-center text-sm">
+          ✕
+        </button>
+      </div>
+
+      <div id="walletGrid" class="grid grid-cols-2 gap-3"></div>
+      <p id="walletFooterNote" class="mt-4 text-center font-serif text-xs text-foil-300/85"></p>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       MODAL 4: 第七次终极祝福 & 烟花彩蛋弹窗
+  ================================================================ -->
+  <div id="finaleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-5 bg-black/75 backdrop-blur-md">
+    <div class="parchment-paper w-full max-w-sm rounded-3xl text-ink p-6 text-center max-h-[88dvh] overflow-y-auto no-scrollbar">
+      <button id="closeFinaleBtn" type="button" aria-label="关闭弹窗" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-ink/5 hover:bg-ink/10 flex items-center justify-center text-ink/60 z-20">
+        ✕
+      </button>
+
+      <p id="finaleTitleEl" class="font-serif text-base font-bold text-burgundy-700 tracking-wide mt-1"></p>
+
+      <!-- 可点击翻转的合照 -->
+      <button id="finalePolaroidBtn" type="button" class="relative mx-auto my-5 w-48 block bg-[#FFFDF9] p-2 pb-6 rounded-sm shadow-lg -rotate-1 hover:rotate-0 transition">
+        <div class="absolute -top-2.5 left-1/2 -translate-x-1/2 w-14 h-4 rounded-sm z-20 rotate-2 bg-foil-300/65"></div>
+        <div id="finalePhotoSlot" class="w-full aspect-[4/3] bg-emeraldDeep-900 rounded-[2px] overflow-hidden flex items-center justify-center"></div>
+        <p id="finalePhotoCaption" class="mt-2 text-center font-serif text-[11px] tracking-wider text-ink/75"></p>
+      </button>
+
+      <p id="finaleTextEl" class="font-serif text-[15px] leading-[1.88] text-ink/90 whitespace-pre-line px-1"></p>
+
+      <div class="mt-6 space-y-2.5">
+        <button id="launchFireworksBtn" type="button" class="btn-luxury w-full py-3 rounded-2xl text-cream text-sm font-semibold tracking-wider">
+          再放一场圣诞烟花 🎆
+        </button>
+        <button id="finaleWalletBtn" type="button" class="w-full py-2.5 rounded-2xl bg-emeraldDeep-800 text-foil-100 text-xs font-medium tracking-wider">
+          查看 6 张优惠券卡包 🎟️
+        </button>
+        <button id="backToGlobeBtn" type="button" class="w-full py-2 rounded-2xl text-ink/65 text-xs underline underline-offset-4">
+          回到水晶球欣赏 7 套场景
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div id="toastEl" class="fixed bottom-7 left-1/2 -translate-x-1/2 z-[70] px-4 py-2.5 rounded-full bg-emeraldDeep-800/95 border border-foil-300/55 text-foil-100 text-xs font-medium shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-3 whitespace-nowrap">
+    提示信息
+  </div>
+
+  <script>
+    /***********************************************************************
+     * 🎄 专属配置区（上传 GitHub 前，只需修改这里的内容即可！）
+     ***********************************************************************/
+    const CONFIG = {
+      passcode: ["宝宝"],
+      passcodeHint: "提示：专属称呼 (两个字)",
+      gfName: "我的宝宝",
+      myName: "永远爱你的我",
+      photoUrl: "photo.jpg",
+      photoCaption: "2026 圣诞快乐 · 岁岁年年都有你",
+      photoBackNote: "岁末将至，为爱永恒。\n圣诞有你，永不孤单。",
+      letterTitle: "致我最爱的你：",
+      letterParagraphs: [
+        "宝宝，圣诞快乐！",
+        "这是我们一起度过的第一个节日，也是我最喜欢的节日，好开心，好幸福。",
+        "往年都是自己过圣诞节，但是这次有你，你不寂寞，我也不孤单！",
+        "我自己设了几个特别的东西给你，对，只给你一个人而已，希望往后我们能一直在一起，度过每一个节日，过每一天。",
+      ],
+      coupons: [
+        {
+          id: "omni1",
+          code: "NO.01",
+          title: "万能券",
+          subtitle: "做什么都可以",
+          tag: "特权限定 · 1/2",
+          icon: "✨",
+          desc: "只要你开口，上天入地、跑腿撒娇，什么要求统统无条件答应！",
+          redeemMsg: "叮咚🎄 我要使用【万能券 #1】啦！做什么都可以，请立刻接单～"
+        },
+        {
+          id: "omni2",
+          code: "NO.02",
+          title: "万能券",
+          subtitle: "做什么都可以",
+          tag: "特权限定 · 2/2",
+          icon: "👑",
+          desc: "双倍偏爱！再附赠一张终极万能特权，随时随地想用就用。",
+          redeemMsg: "叮咚🎄 我要使用【万能券 #2】啦！双倍特权生效，快乖乖听话～"
+        },
+        {
+          id: "food",
+          code: "NO.03",
+          title: "吃饭券",
+          subtitle: "想吃什么都可以",
+          tag: "美食通行证",
+          icon: "🍽️",
+          desc: "火锅、烤肉、日料还是深夜宵夜，你点菜我买单，绝不敷衍！",
+          redeemMsg: "叮咚🎄 我要使用【吃饭券】啦！今天想吃什么都可以，快带我去吃～"
+        },
+        {
+          id: "milktea",
+          code: "NO.04",
+          title: "奶茶券",
+          subtitle: "想喝什么奶茶都可以",
+          tag: "续命快乐水",
+          icon: "🧋",
+          desc: "全糖少冰加满小料，随时随地双手奉上你最爱的那一杯。",
+          redeemMsg: "叮咚🎄 我要使用【奶茶券】啦！想喝什么奶茶都可以，快给我买～"
+        },
+        {
+          id: "sorry",
+          code: "NO.05",
+          title: "吵架券",
+          subtitle: "吵架我认输",
+          tag: "和好神器",
+          icon: "🏳️",
+          desc: "出示此券立即停火！不讲道理，先抱紧你、哄好你，错全在我。",
+          redeemMsg: "叮咚🎄 出示【吵架券】！现在立刻认输并过来抱抱哄我～"
+        },
+        {
+          id: "mute",
+          code: "NO.06",
+          title: "闭嘴券",
+          subtitle: "被禁言",
+          tag: "静音特权",
+          icon: "🤐",
+          desc: "一键开启男友静音模式，乖乖闭嘴点头听你安排，绝不顶嘴！",
+          redeemMsg: "叮咚🎄 对你使用了【闭嘴券】！现在开始进入禁言模式，不许顶嘴～"
+        }
+      ],
+      blessings: [
+        "第一愿：愿今年初雪落在你眉眼间，温柔又明亮，所有小烦恼都被雪人悄悄藏起来。",
+        "第二愿：愿你每一个冬夜都有暖灯和热饮相伴，手脚冰凉时，我的口袋永远为你留着温度。",
+        "第三愿：愿圣诞老人的麋鹿雪橇，把世界上所有的好运、美食和偏爱都稳稳送到你怀里。",
+        "第四愿：愿你每天都能吃得饱饱、睡得香香，永远像小朋友一样被无条件宠爱着。",
+        "第五愿：愿我们像极光下的雪人伴侣一样，不管四季更迭，始终依偎在一起不分开。",
+        "第六愿：愿我们像星夜摩天轮一样闪闪发光——再摇最后一次，准备接收超级压轴祝福吧 ✨",
+        "✨ 第七次心愿 · 终极圣诞祝福 ✨\n\n宝宝，圣诞快乐！\n如果水晶球真的能实现一个愿望，我希望往后余生的每一个春夏秋冬，你我都能一直像现在这样自由、灿烂、被爱紧紧包围。\n谢谢你出现在我的生命里，我永远爱你 ♥"
+      ]
+    };
+
+    /***********************************************************************
+     * 🎵 程序化 Web Audio 圣诞八音盒 + 触感交互音效引擎
+     ***********************************************************************/
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.isPlaying = false;
+        this.timer = null;
+        this.idx = 0;
+        // 温柔复音圣诞八音盒旋律
+        this.melody = [
+          { f: 392.00, h: 196.00, d: 0.45 },
+          { f: 523.25, h: 261.63, d: 0.45 },
+          { f: 523.25, h: 0,      d: 0.25 },
+          { f: 587.33, h: 0,      d: 0.25 },
+          { f: 523.25, h: 0,      d: 0.25 },
+          { f: 493.88, h: 0,      d: 0.25 },
+          { f: 440.00, h: 220.00, d: 0.45 },
+          { f: 440.00, h: 0,      d: 0.45 },
+          { f: 440.00, h: 220.00, d: 0.45 },
+          { f: 587.33, h: 293.66, d: 0.45 },
+          { f: 587.33, h: 0,      d: 0.25 },
+          { f: 659.25, h: 0,      d: 0.25 },
+          { f: 587.33, h: 0,      d: 0.25 },
+          { f: 523.25, h: 0,      d: 0.25 },
+          { f: 493.88, h: 246.94, d: 0.45 },
+          { f: 392.00, h: 196.00, d: 0.45 },
+          { f: 392.00, h: 0,      d: 0.45 },
+          { f: 659.25, h: 329.63, d: 0.45 },
+          { f: 659.25, h: 0,      d: 0.25 },
+          { f: 698.46, h: 0,      d: 0.25 },
+          { f: 659.25, h: 0,      d: 0.25 },
+          { f: 587.33, h: 0,      d: 0.25 },
+          { f: 523.25, h: 261.63, d: 0.45 },
+          { f: 440.00, h: 220.00, d: 0.45 },
+          { f: 392.00, h: 0,      d: 0.25 },
+          { f: 392.00, h: 0,      d: 0.25 },
+          { f: 440.00, h: 220.00, d: 0.45 },
+          { f: 587.33, h: 293.66, d: 0.45 },
+          { f: 493.88, h: 246.94, d: 0.45 },
+          { f: 523.25, h: 261.63, d: 1.0  },
+          { f: 0,      h: 0,      d: 0.55 }
+        ];
+      }
+
+      unlock() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            this.ctx = new AudioCtx();
+          }
+          if (this.ctx.state === "suspended") this.ctx.resume();
+        } catch (e) {}
+      }
+
+      playMusicBoxNote(freq, dur = 1.25, vol = 0.045) {
+        if (!freq || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const tri = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        const tGain = this.ctx.createGain();
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        tri.type = "triangle";
+        tri.frequency.setValueAtTime(freq * 2, now);
+
+        tGain.gain.setValueAtTime(vol * 0.24, now);
+        tGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+        osc.connect(gain);
+        tri.connect(tGain);
+        tGain.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(now);
+        tri.start(now);
+        osc.stop(now + dur + 0.05);
+        tri.stop(now + dur + 0.05);
+      }
+
+      // 金属圣诞铃铛声（点击顶部挂饰）
+      playBell(freq = 659.25) {
+        this.unlock();
+        if (!this.ctx) return;
+        this.playMusicBoxNote(freq * 1.5, 1.35, 0.07);
+        this.playMusicBoxNote(freq * 3, 0.55, 0.025);
+      }
+
+      // 暗号解锁琶音
+      playUnlockArpeggio() {
+        this.unlock();
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((n, i) => {
+          setTimeout(() => this.playMusicBoxNote(n, 0.9, 0.055), i * 75);
+        });
+      }
+
+      // 火漆印裂开清脆声
+      playWaxCrack() {
+        this.unlock();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(65, now + 0.09);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.12);
+        setTimeout(() => this.playMusicBoxNote(1046.5, 0.7, 0.045), 60);
+      }
+
+      // 纸张翻动轻响
+      playPaperRustle() {
+        this.unlock();
+        if (!this.ctx) return;
+        const bufferSize = this.ctx.sampleRate * 0.12;
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.value = 1800;
+        const gain = this.ctx.createGain();
+        gain.gain.value = 0.06;
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        noise.start();
+      }
+
+      // 翻牌叮咚 + 盖章沉闷声
+      playCouponFlip() {
+        this.unlock();
+        [783.99, 1046.5].forEach((n, i) => setTimeout(() => this.playMusicBoxNote(n, 0.75, 0.05), i * 65));
+        setTimeout(() => this.playStampThud(), 210);
+      }
+
+      playStampThud() {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(130, now);
+        osc.frequency.exponentialRampToValueAtTime(42, now + 0.12);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.15);
+      }
+
+      // 水晶球星光旋涡声
+      playGlobeShimmer() {
+        this.unlock();
+        [880, 1046.5, 1318.5, 1567.98].forEach((n, i) => {
+          setTimeout(() => this.playMusicBoxNote(n, 0.85, 0.04), i * 55);
+        });
+      }
+
+      // 烟花绽放声
+      playFireworkPop() {
+        this.unlock();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const bufferSize = this.ctx.sampleRate * 0.28;
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 2.2);
+        }
+        const src = this.ctx.createBufferSource();
+        src.buffer = buffer;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(950, now);
+        filter.frequency.exponentialRampToValueAtTime(180, now + 0.25);
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        src.start();
+      }
+
+      startMusic() {
+        this.unlock();
+        if (this.isPlaying) return;
+        this.isPlaying = true;
+        this.updateUI();
+        this.tick();
+      }
+
+      tick() {
+        if (!this.isPlaying) return;
+        const n = this.melody[this.idx];
+        if (n.f > 0) this.playMusicBoxNote(n.f, 1.35, 0.042);
+        if (n.h > 0) this.playMusicBoxNote(n.h, 1.45, 0.02);
+        this.idx = (this.idx + 1) % this.melody.length;
+        this.timer = setTimeout(() => this.tick(), n.d * 760);
+      }
+
+      stopMusic() {
+        this.isPlaying = false;
+        if (this.timer) clearTimeout(this.timer);
+        this.timer = null;
+        this.updateUI();
+      }
+
+      toggleMusic() {
+        if (this.isPlaying) this.stopMusic();
+        else this.startMusic();
+      }
+
+      updateUI() {
+        const lbl = document.getElementById("musicLabel");
+        const icon = document.getElementById("musicIconSpan");
+        if (!lbl || !icon) return;
+        lbl.textContent = this.isPlaying ? "八音盒 · 开" : "八音盒 · 关";
+        icon.classList.toggle("animate-pulse", this.isPlaying);
+      }
+    }
+
+    const sfx = new SoundEngine();
+
+    /***********************************************************************
+     * 🧭 全局状态与工具函数
+     ***********************************************************************/
+    const state = {
+      currentStep: 0,
+      maxUnlockedStep: 0,
+      letterOpened: false,
+      flippedCoupons: new Set(),
+      redeemedCoupons: new Set(),
+      activeDetailCouponId: null,
+      globeUnlockedCount: 0, // 0..7
+      activeGlobeSceneIdx: 0,
+      goldenSnowMode: false,
+      lastShakeTime: 0,
+      windX: 0
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toastEl");
+      el.textContent = msg;
+      el.classList.remove("opacity-0", "translate-y-3");
+      el.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add("opacity-0", "translate-y-3");
+        el.classList.remove("opacity-100", "translate-y-0");
+      }, 2600);
+    }
+
+    function copyToClipboard(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // 优雅的复古冬夜情侣插画 SVG（无 photo.jpg 时自动兜底）
+    function getFallbackCoupleSvg() {
+      return `
+        <svg viewBox="0 0 240 180" class="w-full h-full">
+          <defs>
+            <linearGradient id="cSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0E222B" />
+              <stop offset="100%" stop-color="#1C3D35" />
+            </linearGradient>
+          </defs>
+          <rect width="240" height="180" fill="url(#cSky)" />
+          <circle cx="192" cy="36" r="15" fill="#FFF2CC" opacity="0.92" />
+          <circle cx="48" cy="34" r="1.5" fill="#F3D08E" />
+          <circle cx="96" cy="26" r="1.8" fill="#FFF2CC" />
+          <circle cx="144" cy="48" r="1.4" fill="#F3D08E" />
+          <path d="M0,140 Q120,122 240,142 L240,180 L0,180 Z" fill="#F5EFE6" />
+          <polygon points="44,82 24,142 64,142" fill="#143D2E" />
+          <polygon points="44,64 28,110 60,110" fill="#1B523E" />
+          <circle cx="44" cy="62" r="3.2" fill="#F3D08E" />
+          <circle cx="108" cy="96" r="11" fill="#2C221E" />
+          <path d="M93,146 C93,114 100,108 108,108 C116,108 122,114 122,146 Z" fill="#2C221E" />
+          <circle cx="131" cy="100" r="10" fill="#2C221E" />
+          <path d="M118,146 C118,117 124,111 131,111 C138,111 145,118 145,146 Z" fill="#9E2A2B" />
+          <path d="M104,109 Q120,116 135,111" stroke="#F3D08E" stroke-width="3.6" stroke-linecap="round" fill="none" />
+          <path d="M120 80 C116 75, 110 77, 112 83 C114 87, 120 91, 120 91 C120 91, 126 87, 128 83 C130 77, 124 75, 120 80 Z" fill="#F3D08E" />
+        </svg>
+      `;
+    }
+
+    function mountPhoto(el) {
+      if (!el) return;
+      el.innerHTML = "";
+      const img = document.createElement("img");
+      img.src = CONFIG.photoUrl;
+      img.alt = "我们的圣诞合照";
+      img.className = "w-full h-full object-cover";
+      img.onerror = () => { el.innerHTML = getFallbackCoupleSvg(); };
+      el.appendChild(img);
+    }
+
+    function goToStep(stepNum) {
+      state.currentStep = stepNum;
+      if (stepNum > state.maxUnlockedStep) state.maxUnlockedStep = stepNum;
+
+      const views = {
+        0: document.getElementById("stepGate"),
+        1: document.getElementById("step1"),
+        2: document.getElementById("step2"),
+        3: document.getElementById("step3")
+      };
+
+      Object.keys(views).forEach((k) => {
+        const el = views[k];
+        if (Number(k) === stepNum) {
+          el.classList.remove("step-hidden");
+          el.classList.add("step-active");
+        } else {
+          el.classList.remove("step-active");
+          el.classList.add("step-hidden");
+        }
+      });
+
+      const topNav = document.getElementById("topNav");
+      const garland = document.getElementById("interactiveGarland");
+      if (stepNum === 0) {
+        topNav.classList.add("hidden");
+        garland.classList.remove("hidden");
+      } else {
+        topNav.classList.remove("hidden");
+        garland.classList.add("hidden");
+        document.querySelectorAll(".step-pill").forEach((pill) => {
+          const s = Number(pill.dataset.stepNav);
+          if (s === stepNum) {
+            pill.className = "step-pill px-2.5 py-1 rounded-full text-[11px] tracking-wider border border-foil-300 bg-foil-300/20 text-foil-100 font-semibold shadow-[0_0_12px_rgba(243,208,142,0.35)] transition-all";
+          } else if (s <= state.maxUnlockedStep) {
+            pill.className = "step-pill px-2.5 py-1 rounded-full text-[11px] tracking-wider border border-foil-300/35 bg-emeraldDeep-800/70 text-foil-200/80 cursor-pointer transition-all";
+          } else {
+            pill.className = "step-pill px-2.5 py-1 rounded-full text-[11px] tracking-wider border border-white/10 text-cream/35 transition-all";
+          }
+        });
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /***********************************************************************
+     * ❄️ 交互式环境飘雪 + 滑动微风 + 点击星尘 + 全屏烟花 Canvas
+     ***********************************************************************/
+    const fxParticles = [];
+
+    function burstSparkles(x, y, count = 20, colors = ["#FFF2CC", "#F3D08E", "#C89B54", "#B53334"]) {
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = Math.random() * 4.5 + 1.4;
+        fxParticles.push({
+          x, y,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp - 1.2,
+          r: Math.random() * 2.8 + 1.1,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1,
+          decay: 0.02 + Math.random() * 0.015,
+          gravity: 0.09
+        });
+      }
+    }
+
+    function launchFirework(x, y) {
+      const palettes = [
+        ["#FFF2CC", "#F3D08E", "#C89B54"],
+        ["#FF8A80", "#E57373", "#FFF2CC"],
+        ["#A7F3D0", "#F3D08E", "#FFFFFF"]
+      ];
+      const pal = palettes[Math.floor(Math.random() * palettes.length)];
+      sfx.playFireworkPop();
+      for (let i = 0; i < 48; i++) {
+        const a = (Math.PI * 2 * i) / 48 + (Math.random() - 0.5) * 0.15;
+        const sp = Math.random() * 5.2 + 1.8;
+        fxParticles.push({
+          x, y,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp,
+          r: Math.random() * 2.6 + 1.2,
+          color: pal[Math.floor(Math.random() * pal.length)],
+          alpha: 1,
+          decay: 0.013 + Math.random() * 0.01,
+          gravity: 0.055
+        });
+      }
+    }
+
+    function launchFireworkShow() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          launchFirework(w * (0.2 + Math.random() * 0.6), h * (0.16 + Math.random() * 0.34));
+        }, i * 320);
+      }
+    }
+
+    function initAmbientSnow() {
+      const canvas = document.getElementById("ambientSnowCanvas");
+      const ctx = canvas.getContext("2d");
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+
+      const flakes = Array.from({ length: 78 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.4 + 0.7,
+        vy: Math.random() * 0.75 + 0.25,
+        phase: Math.random() * Math.PI * 2,
+        alpha: Math.random() * 0.55 + 0.22,
+        isGold: Math.random() < 0.24
+      }));
+
+      window.addEventListener("resize", () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      // 滑动产生轻风吹动雪花 + 点击产生星尘
+      let lastX = null;
+      window.addEventListener("pointermove", (e) => {
+        if (lastX !== null) {
+          const dx = e.clientX - lastX;
+          state.windX = Math.max(-5, Math.min(5, state.windX + dx * 0.04));
+        }
+        lastX = e.clientX;
+      });
+      window.addEventListener("pointerup", () => { lastX = null; });
+      window.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("input, button")) return;
+        burstSparkles(e.clientX, e.clientY, 8);
+      });
+
+      function render() {
+        ctx.clearRect(0, 0, w, h);
+        state.windX *= 0.96;
+        const speedMult = state.goldenSnowMode ? 1.75 : 1;
+        for (const f of flakes) {
+          f.y += f.vy * speedMult;
+          f.phase += 0.012;
+          f.x += Math.sin(f.phase) * 0.35 + state.windX * (f.r * 0.32);
+
+          if (f.y > h + 8) { f.y = -8; f.x = Math.random() * w; }
+          if (f.x > w + 8) f.x = -8;
+          if (f.x < -8) f.x = w + 8;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = (state.goldenSnowMode && f.isGold)
+            ? `rgba(243, 208, 142, ${Math.min(1, f.alpha + 0.35)})`
+            : `rgba(245, 239, 230, ${f.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(render);
+      }
+      render();
+    }
+
+    function initFxCanvas() {
+      const canvas = document.getElementById("fxCanvas");
+      const ctx = canvas.getContext("2d");
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+      window.addEventListener("resize", () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      function loop() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = fxParticles.length - 1; i >= 0; i--) {
+          const p = fxParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.vx *= 0.985;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) {
+            fxParticles.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = p.alpha;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+        requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    /***********************************************************************
+     * 🎟️ 第二步：6 张奢华复古盲盒礼券
+     ***********************************************************************/
+    const BACK_ICONS = ["🎄", "❄️", "🌙", "🌿", "⭐", "🔔"];
+
+    function renderCoupons() {
+      const grid = document.getElementById("couponGrid");
+      grid.innerHTML = "";
+
+      CONFIG.coupons.forEach((c, idx) => {
+        const isFlipped = state.flippedCoupons.has(c.id);
+        const isRedeemed = state.redeemedCoupons.has(c.id);
+        const wrap = document.createElement("div");
+        wrap.className = `coupon-perspective stagger-card h-[160px] cursor-pointer select-none ${isFlipped ? "coupon-flipped" : ""}`;
+        wrap.style.animationDelay = `${idx * 75}ms`;
+
+        wrap.innerHTML = `
+          <div class="coupon-inner">
+            <!-- 背面：烫金盲盒 -->
+            <div class="coupon-face ticket-notch bg-gradient-to-br from-emeraldDeep-700 via-emeraldDeep-800 to-burgundy-900/80 border border-foil-300/50 p-3.5 flex flex-col items-center justify-between shadow-xl overflow-hidden">
+              <div class="holo-shimmer absolute inset-0 pointer-events-none"></div>
+              <div class="w-full flex items-center justify-between text-[10px] tracking-widest text-foil-300 font-display relative z-10">
+                <span>${c.code}</span>
+                <span>✦</span>
+              </div>
+              <div class="flex flex-col items-center relative z-10">
+                <span class="text-2xl mb-1 drop-shadow">${BACK_ICONS[idx % BACK_ICONS.length]}</span>
+                <span class="font-serif text-xs tracking-widest text-foil-100">轻点拆开</span>
+              </div>
+              <div class="w-10 h-px bg-foil-300/40 relative z-10"></div>
+            </div>
+
+            <!-- 正面：羊皮纸复古礼券 -->
+            <div class="coupon-face coupon-front ticket-notch parchment-paper text-ink p-3.5 flex flex-col justify-between shadow-xl overflow-hidden">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-display tracking-widest text-burgundy-700 font-bold">${c.code}</span>
+                  <span class="text-base">${c.icon}</span>
+                </div>
+                <h3 class="font-serif text-base font-bold text-burgundy-700 mt-1 leading-tight">${c.title}</h3>
+                <p class="text-[11px] font-semibold text-ink/75 mt-0.5">${c.subtitle}</p>
+                <p class="text-[10px] leading-snug text-ink/65 mt-1 line-clamp-2">${c.desc}</p>
+              </div>
+              <div class="pt-1.5 border-t border-dashed border-ink/20 flex items-center justify-between text-[10px] text-ink/55">
+                <span>${isRedeemed ? "已召唤兑现 ♥" : "点击赏玩/兑换"}</span>
+                <span>→</span>
+              </div>
+              <!-- 复古酒红印章 -->
+              <div class="coupon-stamp ${isFlipped ? "" : "hidden"} pointer-events-none absolute top-2.5 right-2 border border-burgundy-700/80 text-burgundy-700 px-1.5 py-0.5 rounded text-[9px] font-serif font-bold tracking-wider bg-parchment-light/90 -rotate-12">
+                已收入囊中
+              </div>
+            </div>
+          </div>
+        `;
+
+        wrap.addEventListener("click", () => {
+          if (!state.flippedCoupons.has(c.id)) {
+            state.flippedCoupons.add(c.id);
+            wrap.classList.add("coupon-flipped");
+            const stamp = wrap.querySelector(".coupon-stamp");
+            if (stamp) {
+              stamp.classList.remove("hidden");
+              stamp.classList.add("stamp-anim");
+            }
+            const rect = wrap.getBoundingClientRect();
+            burstSparkles(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
+            sfx.playCouponFlip();
+            updateCouponProgress();
+          } else {
+            openTicketDetail(c);
+          }
+        });
+
+        grid.appendChild(wrap);
+      });
+      updateCouponProgress();
+    }
+
+    function updateCouponProgress() {
+      const count = state.flippedCoupons.size;
+      document.getElementById("flippedCountText").textContent = `${count} / 6`;
+      const btn = document.getElementById("toStep3Btn");
+      if (count === 6) {
+        btn.className = "btn-luxury w-full py-3.5 rounded-2xl text-cream font-semibold text-sm tracking-widest transition active:scale-[0.98]";
+      }
+    }
+
+    function openTicketDetail(coupon) {
+      state.activeDetailCouponId = coupon.id;
+      document.getElementById("detailCode").textContent = coupon.code;
+      document.getElementById("detailTag").textContent = coupon.tag;
+      document.getElementById("detailIcon").textContent = coupon.icon;
+      document.getElementById("detailTitle").textContent = coupon.title;
+      document.getElementById("detailSubtitle").textContent = coupon.subtitle;
+      document.getElementById("detailDesc").textContent = coupon.desc;
+      document.getElementById("detailRedeemedBadge").classList.toggle("hidden", !state.redeemedCoupons.has(coupon.id));
+
+      const modal = document.getElementById("ticketDetailModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      sfx.playPaperRustle();
+    }
+
+    function renderWalletModal() {
+      const grid = document.getElementById("walletGrid");
+      grid.innerHTML = "";
+      CONFIG.coupons.forEach((c) => {
+        const redeemed = state.redeemedCoupons.has(c.id);
+        const item = document.createElement("div");
+        item.className = "parchment-paper rounded-xl text-ink p-3 flex flex-col justify-between";
+        item.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between text-[10px] text-burgundy-700 font-display font-bold">
+              <span>${c.code}</span>
+              <span>${redeemed ? "已兑现 ♥" : "已领取"}</span>
+            </div>
+            <h4 class="font-serif text-sm font-bold text-burgundy-700 mt-1">${c.icon} ${c.title}</h4>
+            <p class="text-[11px] font-semibold text-ink/80 mt-0.5">${c.subtitle}</p>
+            <p class="text-[10px] leading-snug text-ink/65 mt-1">${c.desc}</p>
+          </div>
+        `;
+        grid.appendChild(item);
+      });
+      document.getElementById("walletFooterNote").textContent = `专属持有人：${CONFIG.gfName} · 签发人：${CONFIG.myName}`;
+    }
+
+    /***********************************************************************
+     * 🔮 第三步：7 套动态圣诞场景 + 120+ 物理落雪水晶球
+     ***********************************************************************/
+    const GLOBE_SCENES = [
+      {
+        name: "初雪圣诞树与红围巾雪人",
+        svg: `
+          <svg class="w-full h-full" viewBox="0 0 240 240">
+            <defs><linearGradient id="gS1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#091B28"/><stop offset="100%" stop-color="#183D45"/></linearGradient></defs>
+            <rect width="240" height="240" fill="url(#gS1)"/>
+            <circle cx="50" cy="46" r="1.5" fill="#FFF2CC"/><circle cx="115" cy="30" r="1.8" fill="#F3D08E"/><circle cx="185" cy="50" r="1.5" fill="#FFF2CC"/>
+            <path d="M0,174 Q75,152 150,172 T240,166 L240,240 L0,240 Z" fill="#E8F0F7" opacity="0.88"/>
+            <path d="M0,184 Q120,164 240,184 L240,240 L0,240 Z" fill="#FCFBF7"/>
+            <rect x="86" y="162" width="12" height="20" fill="#5A3018"/>
+            <polygon points="92,102 52,166 132,166" fill="#144532"/>
+            <polygon points="92,78 60,134 124,134" fill="#19563F"/>
+            <polygon points="92,56 68,104 116,104" fill="#1F694E"/>
+            <path d="M92,43 L95,51 L103,51 L96.5,56 L99,64 L92,59 L85,64 L87.5,56 L81,51 L89,51 Z" fill="#FFF2CC" class="fairy-bulb"/>
+            <circle cx="82" cy="88" r="3" fill="#B53334"/><circle cx="102" cy="96" r="2.8" fill="#F3D08E" class="fairy-bulb"/>
+            <circle cx="76" cy="118" r="3.2" fill="#FFF2CC" class="fairy-bulb" style="animation-delay:0.4s"/>
+            <circle cx="96" cy="124" r="3.2" fill="#B53334"/><circle cx="110" cy="120" r="2.8" fill="#F3D08E" class="fairy-bulb" style="animation-delay:0.8s"/>
+            <circle cx="68" cy="150" r="3.2" fill="#B53334"/><circle cx="90" cy="148" r="3.2" fill="#F3D08E" class="fairy-bulb" style="animation-delay:0.2s"/>
+            <rect x="58" y="168" width="18" height="14" rx="2" fill="#9E2A2B"/><rect x="65" y="168" width="4" height="14" fill="#F3D08E"/>
+            <rect x="80" y="171" width="15" height="11" rx="2" fill="#C89B54"/><rect x="86" y="171" width="3" height="11" fill="#9E2A2B"/>
+            <circle cx="162" cy="162" r="20" fill="#FFFFFF" stroke="#DCE6F0" stroke-width="1.2"/>
+            <circle cx="162" cy="133" r="14" fill="#FFFFFF" stroke="#DCE6F0" stroke-width="1.2"/>
+            <rect x="148" y="118" width="28" height="4" rx="2" fill="#2C221E"/><rect x="153" y="106" width="18" height="13" rx="2" fill="#2C221E"/><rect x="153" y="115" width="18" height="3" fill="#9E2A2B"/>
+            <circle cx="157" cy="130" r="1.8" fill="#2C221E"/><circle cx="167" cy="130" r="1.8" fill="#2C221E"/>
+            <polygon points="162,133 173,135 162,137" fill="#E67E22"/>
+            <path d="M149,144 Q162,149 175,144" stroke="#9E2A2B" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M169,145 L174,159" stroke="#9E2A2B" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="162" cy="156" r="1.8" fill="#2C221E"/><circle cx="162" cy="164" r="1.8" fill="#2C221E"/>
+          </svg>`
+      },
+      {
+        name: "雪夜暖光小木屋",
+        svg: `
+          <svg class="w-full h-full" viewBox="0 0 240 240">
+            <rect width="240" height="240" fill="#0F2330"/>
+            <circle cx="176" cy="52" r="15" fill="#FFF2CC" opacity="0.92"/><circle cx="170" cy="48" r="13" fill="#0F2330"/>
+            <circle cx="58" cy="46" r="1.5" fill="#F3D08E"/><circle cx="108" cy="34" r="1.8" fill="#FFF2CC"/>
+            <path d="M0,168 Q65,142 130,164 T240,158 L240,240 L0,240 Z" fill="#E6EEF5" opacity="0.85"/>
+            <path d="M0,180 Q95,156 175,180 T240,172 L240,240 L0,240 Z" fill="#F9F7F2"/>
+            <g fill="#144030"><polygon points="52,126 35,170 69,170"/><polygon points="52,108 38,144 66,144"/><polygon points="188,128 172,172 204,172"/><polygon points="188,112 175,146 201,146"/></g>
+            <rect x="92" y="138" width="56" height="36" rx="2" fill="#5E3019"/>
+            <polygon points="84,140 120,112 156,140" fill="#3B1A0C"/>
+            <path d="M84,140 L120,111 L156,140" fill="none" stroke="#FFFDF9" stroke-width="5" stroke-linecap="round"/>
+            <rect x="135" y="114" width="8" height="15" fill="#7D1E1F"/>
+            <circle cx="140" cy="103" r="4" fill="#E2E8F0" opacity="0.5"/><circle cx="146" cy="92" r="5" fill="#E2E8F0" opacity="0.32"/>
+            <rect x="101" y="148" width="13" height="13" rx="1.5" fill="#F3D08E" class="fairy-bulb"/>
+            <rect x="123" y="151" width="13" height="23" rx="1.5" fill="#7D1E1F"/><circle cx="133" cy="163" r="1.4" fill="#FFF2CC"/>
+          </svg>`
+      },
+      {
+        name: "圣诞老人麋鹿雪橇",
+        svg: `
+          <svg class="w-full h-full" viewBox="0 0 240 240">
+            <rect width="240" height="240" fill="#0B192C"/>
+            <circle cx="120" cy="88" r="42" fill="#FFF2CC" opacity="0.92"/><circle cx="120" cy="88" r="50" fill="#F3D08E" opacity="0.16"/>
+            <circle cx="48" cy="52" r="1.5" fill="#F3D08E"/><circle cx="192" cy="58" r="1.8" fill="#F3D08E"/>
+            <g transform="translate(56, 72)">
+              <path d="M8,22 Q12,30 34,28 L42,20 L34,12 L16,12 Z" fill="#9E2A2B"/>
+              <path d="M4,32 Q24,35 46,30" fill="none" stroke="#F3D08E" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="24" cy="10" r="5" fill="#2C221E"/><path d="M18,7 L26,2 L28,8 Z" fill="#9E2A2B"/>
+              <line x1="40" y1="18" x2="72" y2="14" stroke="#F3D08E" stroke-width="1"/>
+              <ellipse cx="82" cy="16" rx="10" ry="5" fill="#5A3018"/><circle cx="94" cy="10" r="4" fill="#5A3018"/>
+              <circle cx="98" cy="10" r="1.7" fill="#FF4D4D" class="fairy-bulb"/>
+              <path d="M93,6 L91,0 M95,6 L98,1" stroke="#3B1D0D" stroke-width="1.3"/>
+            </g>
+            <path d="M0,174 Q120,152 240,176 L240,240 L0,240 Z" fill="#F4F7FA"/>
+            <g fill="#12382A"><polygon points="48,136 32,176 64,176"/><polygon points="88,144 74,174 102,174"/><polygon points="154,142 140,174 168,174"/><polygon points="192,134 176,176 208,176"/></g>
+          </svg>`
+      },
+      {
+        name: "暖心壁炉与圣诞袜",
+        svg: `
+          <svg class="w-full h-full" viewBox="0 0 240 240">
+            <rect width="240" height="240" fill="#2A1612"/>
+            <circle cx="120" cy="162" r="78" fill="#F3D08E" opacity="0.18"/>
+            <circle cx="120" cy="68" r="22" fill="none" stroke="#1E523B" stroke-width="9"/>
+            <circle cx="120" cy="68" r="22" fill="none" stroke="#F3D08E" stroke-width="1.5" stroke-dasharray="3 5"/>
+            <circle cx="120" cy="48" r="4" fill="#9E2A2B"/>
+            <rect x="46" y="110" width="148" height="12" rx="3" fill="#5A2D18" stroke="#F3D08E" stroke-width="1"/>
+            <rect x="56" y="122" width="128" height="78" fill="#6E3422"/>
+            <path d="M84,200 L84,154 Q120,132 156,154 L156,200 Z" fill="#1C0E0B"/>
+            <path d="M120,154 C110,168 106,184 120,192 C134,184 130,168 120,154 Z" fill="#E67E22" class="flame-anim"/>
+            <path d="M120,166 C114,174 113,184 120,189 C127,184 126,174 120,166 Z" fill="#FFF2CC" class="flame-anim"/>
+            <g transform="translate(74, 120)"><rect width="14" height="5" rx="2" fill="#FCFBF7"/><path d="M2,5 L12,5 L12,18 Q12,24 4,24 Q0,24 0,20 Q0,17 4,17 L4,5 Z" fill="#9E2A2B"/></g>
+            <g transform="translate(113, 120)"><rect width="14" height="5" rx="2" fill="#FCFBF7"/><path d="M2,5 L12,5 L12,18 Q12,24 4,24 Q0,24 0,20 Q0,17 4,17 L4,5 Z" fill="#1E523B"/></g>
+            <g transform="translate(152, 120)"><rect width="14" height="5" rx="2" fill="#FCFBF7"/><path d="M2,5 L12,5 L12,18 Q12,24 4,24 Q0,24 0,20 Q0,17 4,17 L4,5 Z" fill="#9E2A2B"/></g>
+            <rect x="0" y="198" width="240" height="42" fill="#3B1D12"/>
+            <rect x="44" y="180" width="22" height="18" rx="2" fill="#9E2A2B"/><rect x="53" y="180" width="4" height="18" fill="#F3D08E"/>
+            <rect x="174" y="182" width="20" height="16" rx="2" fill="#C89B54"/><rect x="182" y="182" width="4" height="16" fill="#9E2A2B"/>
+          </svg>`
+      },
+      {
+        name: "极光下的雪人伴侣",
+        svg: `
+          <svg class="w-full h-full" viewBox="0 0 240 240">
+            <defs><linearGradient id="aurG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34D399" stop-opacity="0.72"/><stop offset="50%" stop-color="#F3D08E" stop-opacity="0.62"/><stop offset="100%" stop-color="#10B981" stop-opacity="0.1"/></linearGradient></defs>
+            <rect width="240" height="240" fill="#081721"/>
+            <path d="M10,92 Q70,40 130,78 T235,54 L235,104 Q165,126 115,96 T10,122 Z" fill="url(#aurG)" class="aurora-anim"/>
+            <circle cx="60" cy="40" r="1.5" fill="#FFF2CC"/><circle cx="170" cy="36" r="1.8" fill="#F3D08E"/>
+            <path d="M0,176 Q120,156 240,176 L240,240 L0,240 Z" fill="#F8FAFC"/>
+            <circle cx="96" cy="164" r="18" fill="#FFFFFF" stroke="#DCE6F0"/><circle cx="96" cy="138" r="13" fill="#FFFFFF" stroke="#DCE6F0"/>
+            <path d="M84,148 Q96,153 108,148" stroke="#1E523B" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <circle cx="92" cy="136" r="1.6" fill="#2C221E"/><circle cx="100" cy="136" r="1.6" fill="#2C221E"/>
+            <circle cx="144" cy="166" r="17" fill="#FFFFFF" stroke="#DCE6F0"/><circle cx="144" cy="142" r="12" fill="#FFFFFF" stroke="#DCE6F0"/>
+            <path d="M133,151 Q144,156 155,151" stroke="#9E2A2B" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <circle cx="140" cy="140" r="1.6" fill="#2C221E"/><circle cx="148" cy="140" r="1.6" fill="#2C221E"/>
+            <path d="M120 118 C115 111, 106 114, 109 121 C112 127, 120 132, 120 132 C120 132, 128 127, 131 121 C134 114, 125 111, 120 118 Z" fill="#F3D08E" class="fairy-bulb"/>
+          </svg>`
+      },
+      {
+        name: "星夜圣诞摩天轮",
+        svg: `
+          <svg class="w-full h-full" viewBox="0 0 240 240">
+            <rect width="240" height="240" fill="#0F1C2E"/>
+            <circle cx="54" cy="46" r="1.5" fill="#F3D08E"/><circle cx="188" cy="52" r="1.8" fill="#FFF2CC"/>
+            <line x1="120" y1="114" x2="90" y2="180" stroke="#C89B54" stroke-width="3"/>
+            <line x1="120" y1="114" x2="150" y2="180" stroke="#C89B54" stroke-width="3"/>
+            <g class="ferris-wheel-spin">
+              <circle cx="120" cy="114" r="54" fill="none" stroke="#F3D08E" stroke-width="2.2"/>
+              <circle cx="120" cy="114" r="38" fill="none" stroke="#F3D08E" stroke-width="1" opacity="0.5"/>
+              <line x1="66" y1="114" x2="174" y2="114" stroke="#F3D08E" stroke-width="1" opacity="0.6"/>
+              <line x1="120" y1="60" x2="120" y2="168" stroke="#F3D08E" stroke-width="1" opacity="0.6"/>
+              <line x1="82" y1="76" x2="158" y2="152" stroke="#F3D08E" stroke-width="1" opacity="0.6"/>
+              <line x1="158" y1="76" x2="82" y2="152" stroke="#F3D08E" stroke-width="1" opacity="0.6"/>
+              <circle cx="120" cy="60" r="5" fill="#9E2A2B" stroke="#F3D08E"/><circle cx="174" cy="114" r="5" fill="#F3D08E"/>
+              <circle cx="120" cy="168" r="5" fill="#9E2A2B" stroke="#F3D08E"/><circle cx="66" cy="114" r="5" fill="#F3D08E"/>
+              <circle cx="158" cy="76" r="4.5" fill="#FFF2CC"/><circle cx="82" cy="76" r="4.5" fill="#FFF2CC"/>
+              <circle cx="158" cy="152" r="4.5" fill="#9E2A2B"/><circle cx="82" cy="152" r="4.5" fill="#9E2A2B"/>
+            </g>
+            <circle cx="120" cy="114" r="6" fill="#F3D08E"/>
+            <path d="M0,178 Q120,164 240,178 L240,240 L0,240 Z" fill="#F8FAFC"/>
+            <rect x="44" y="158" width="32" height="22" fill="#5E3019"/><polygon points="40,158 60,146 80,158" fill="#9E2A2B"/><rect x="53" y="165" width="14" height="9" fill="#F3D08E"/>
+            <rect x="164" y="158" width="32" height="22" fill="#5E3019"/><polygon points="160,158 180,146 200,158" fill="#1E523B"/><rect x="173" y="165" width="14" height="9" fill="#F3D08E"/>
+          </svg>`
+      },
+      {
+        name: "终极烟花圣诞夜",
+        svg: `
+          <svg class="w-full h-full" viewBox="0 0 240 240">
+            <rect width="240" height="240" fill="#0A1624"/>
+            <g class="fw-burst"><circle cx="68" cy="64" r="3" fill="#F3D08E"/><path d="M68,42 L68,54 M68,74 L68,86 M46,64 L58,64 M78,64 L90,64 M53,49 L61,57 M75,71 L83,79 M83,49 L75,57 M61,71 L53,79" stroke="#F3D08E" stroke-width="2" stroke-linecap="round"/></g>
+            <g class="fw-burst" style="animation-delay:0.45s"><circle cx="174" cy="58" r="3" fill="#FFF2CC"/><path d="M174,38 L174,49 M174,67 L174,78 M154,58 L165,58 M183,58 L194,58 M160,44 L168,52 M180,64 L188,72 M188,44 L180,52 M168,64 L160,72" stroke="#E57373" stroke-width="2" stroke-linecap="round"/></g>
+            <path d="M0,178 Q120,158 240,178 L240,240 L0,240 Z" fill="#FCFBF7"/>
+            <polygon points="94,104 56,170 132,170" fill="#144532"/><polygon points="94,76 66,134 122,134" fill="#1C5E45"/>
+            <path d="M94,62 L97,70 L105,70 L98.5,75 L101,83 L94,78 L87,83 L89.5,75 L83,70 L91,70 Z" fill="#FFF2CC"/>
+            <circle cx="84" cy="116" r="3" fill="#F3D08E"/><circle cx="104" cy="126" r="3" fill="#B53334"/>
+            <circle cx="162" cy="164" r="18" fill="#FFFFFF" stroke="#DCE6F0"/><circle cx="162" cy="138" r="13" fill="#FFFFFF" stroke="#DCE6F0"/>
+            <path d="M150,148 Q162,153 174,148" stroke="#9E2A2B" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <circle cx="158" cy="136" r="1.6" fill="#2C221E"/><circle cx="166" cy="136" r="1.6" fill="#2C221E"/>
+          </svg>`
+      }
+    ];
+
+    let globeSwirl = 1;
+    let globeSnow = [];
+
+    function initSnowGlobeCanvas() {
+      const canvas = document.getElementById("globeSnowCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = 256;
+      canvas.height = 256;
+
+      globeSnow = Array.from({ length: 125 }, () => ({
+        x: Math.random() * 256,
+        y: Math.random() * 210,
+        r: Math.random() * 2.1 + 0.7,
+        vx: (Math.random() - 0.5) * 0.5,
+        vy: Math.random() * 0.65 + 0.25,
+        gold: Math.random() < 0.18
+      }));
+
+      function loop() {
+        ctx.clearRect(0, 0, 256, 256);
+        for (const p of globeSnow) {
+          p.x += p.vx * globeSwirl;
+          p.y += p.vy * globeSwirl;
+
+          if (globeSwirl > 1.25) {
+            p.vx += (Math.random() - 0.5) * 0.65;
+            p.vy += (Math.random() - 0.6) * 0.6;
+          } else {
+            p.vx *= 0.96;
+            p.vy = Math.min(Math.max(p.vy, 0.28), 1.0);
+          }
+
+          if (p.y > 205) { p.y = 12 + Math.random() * 22; p.x = 28 + Math.random() * 200; }
+          if (p.x < 10) p.x = 246;
+          if (p.x > 246) p.x = 10;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.gold ? "rgba(255, 242, 204, 0.9)" : "rgba(255, 253, 249, 0.86)";
+          ctx.fill();
+        }
+        if (globeSwirl > 1) globeSwirl = Math.max(1, globeSwirl * 0.962);
+        requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    function renderPedestalGems() {
+      const container = document.getElementById("pedestalGems");
+      container.innerHTML = "";
+      for (let i = 0; i < 7; i++) {
+        const unlocked = i < state.globeUnlockedCount;
+        const active = i === state.activeGlobeSceneIdx && unlocked;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.ariaLabel = `查看第 ${i + 1} 个圣诞场景`;
+        btn.className = `w-5 h-5 rounded-full text-[9px] font-display font-bold flex items-center justify-center transition-all ${
+          active
+            ? "bg-foil-100 text-emeraldDeep-950 scale-110 shadow-[0_0_12px_rgba(255,242,204,0.95)]"
+            : unlocked
+              ? "bg-foil-400/80 text-emeraldDeep-950 hover:scale-105 cursor-pointer"
+              : "bg-emeraldDeep-950/70 border border-foil-300/25 text-foil-300/35"
+        }`;
+        btn.textContent = i + 1;
+        if (unlocked) {
+          btn.addEventListener("click", () => {
+            showGlobeSceneAndBlessing(i);
+            sfx.playGlobeShimmer();
+          });
+        }
+        container.appendChild(btn);
+      }
+    }
+
+    function showGlobeSceneAndBlessing(sceneIdx, animate = true) {
+      state.activeGlobeSceneIdx = sceneIdx;
+      const scene = GLOBE_SCENES[sceneIdx] || GLOBE_SCENES[0];
+      const container = document.getElementById("globeSceneContainer");
+      const badge = document.getElementById("globeSceneBadge");
+      const card = document.getElementById("blessingCard");
+      const idxLabel = document.getElementById("blessingIndexLabel");
+      const textEl = document.getElementById("blessingText");
+
+      if (!animate) {
+        container.innerHTML = scene.svg;
+        badge.textContent = scene.name;
+      } else {
+        container.style.opacity = "0";
+        container.style.transform = "scale(0.95)";
+        card.style.opacity = "0";
+        card.style.transform = "translateY(8px)";
+        setTimeout(() => {
+          container.innerHTML = scene.svg;
+          badge.textContent = scene.name;
+          idxLabel.textContent = sceneIdx === 6 ? "祝福 7 / 7 · 终极彩蛋" : `祝福 ${sceneIdx + 1} / 7`;
+          textEl.textContent = sceneIdx === 6 ? "七次心愿已全部集齐，圣诞快乐，我最爱的你 ✨" : CONFIG.blessings[sceneIdx];
+          container.style.opacity = "1";
+          container.style.transform = "scale(1)";
+          card.style.opacity = "1";
+          card.style.transform = "translateY(0)";
+        }, 210);
+      }
+      renderPedestalGems();
+    }
+
+    function triggerGlobeAdvance() {
+      const wrapper = document.getElementById("globeWrapper");
+      const sphere = document.getElementById("globeSphere");
+      const base = document.getElementById("globeBase");
+
+      wrapper.classList.remove("animate-wobble");
+      void wrapper.offsetWidth;
+      wrapper.classList.add("animate-wobble");
+
+      globeSwirl = 6.5;
+      globeSnow.forEach((p) => {
+        p.vy = -(Math.random() * 3.4 + 1.5);
+        p.vx = (Math.random() - 0.5) * 4.8;
+      });
+
+      base.style.boxShadow = "0 0 32px rgba(243, 208, 142, 0.65)";
+      setTimeout(() => { base.style.boxShadow = ""; }, 700);
+
+      sfx.playGlobeShimmer();
+
+      if (state.globeUnlockedCount < 7) {
+        state.globeUnlockedCount += 1;
+        document.getElementById("globeCountText").textContent = `${state.globeUnlockedCount} / 7`;
+        showGlobeSceneAndBlessing(state.globeUnlockedCount - 1, true);
+
+        if (state.globeUnlockedCount === 7) {
+          state.goldenSnowMode = true;
+          sphere.style.boxShadow = "0 0 65px rgba(243, 208, 142, 0.7), inset 0 0 34px rgba(255, 255, 255, 0.35)";
+          document.getElementById("reopenFinaleBtn").classList.remove("hidden");
+          setTimeout(() => {
+            launchFireworkShow();
+            const modal = document.getElementById("finaleModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+          }, 550);
+        }
+      } else {
+        // 已全部解锁，循环欣赏场景
+        const nextIdx = (state.activeGlobeSceneIdx + 1) % 7;
+        showGlobeSceneAndBlessing(nextIdx, true);
+      }
+    }
+
+    /***********************************************************************
+     * 🚀 初始化所有互动事件
+     ***********************************************************************/
+    function bindEvents() {
+      // 填充静态文案与照片
+      document.getElementById("hintRevealBox").textContent = CONFIG.passcodeHint;
+      document.getElementById("envelopeGfName").textContent = CONFIG.gfName;
+      document.getElementById("letterTitleEl").textContent = CONFIG.letterTitle;
+      document.getElementById("letterSignEl").textContent = CONFIG.myName;
+      document.getElementById("letterPhotoCaption").textContent = CONFIG.photoCaption;
+      document.getElementById("modalPolaroidCaption").textContent = CONFIG.photoCaption;
+      document.getElementById("modalPolaroidBackNote").textContent = CONFIG.photoBackNote;
+      document.getElementById("finaleTitleEl").textContent = "✨ 第七次心愿 · 终极圣诞祝福 ✨";
+      document.getElementById("finaleTextEl").textContent = CONFIG.blessings[6].replace(/^✨.*?\n\n/, "");
+      document.getElementById("finalePhotoCaption").textContent = CONFIG.photoCaption;
+
+      const bodyEl = document.getElementById("letterBodyEl");
+      CONFIG.letterParagraphs.forEach((txt) => {
+        const p = document.createElement("p");
+        p.className = "letter-para";
+        p.textContent = txt;
+        bodyEl.appendChild(p);
+      });
+
+      mountPhoto(document.getElementById("letterPhotoSlot"));
+      mountPhoto(document.getElementById("modalPolaroidPhoto"));
+      mountPhoto(document.getElementById("finalePhotoSlot"));
+
+      // 顶部圣诞挂饰：点击摇摆并奏响圣诞铃声
+      document.querySelectorAll(".ornament-item").forEach((item) => {
+        item.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const note = Number(item.dataset.note) || 659.25;
+          sfx.playBell(note);
+          item.classList.remove("ringing-swing");
+          void item.offsetWidth;
+          item.classList.add("ringing-swing");
+          const rect = item.getBoundingClientRect();
+          burstSparkles(rect.left + rect.width / 2, rect.bottom - 10, 14);
+        });
+      });
+
+      // 封面卡片微弱 3D 倾斜光泽
+      const gateCard = document.getElementById("gateCard");
+      gateCard.addEventListener("pointermove", (e) => {
+        const r = gateCard.getBoundingClientRect();
+        const rx = ((e.clientY - r.top) / r.height - 0.5) * -6;
+        const ry = ((e.clientX - r.left) / r.width - 0.5) * 6;
+        gateCard.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      });
+      gateCard.addEventListener("pointerleave", () => {
+        gateCard.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
+      });
+
+      // 提示印章展开/收起
+      document.getElementById("hintToggleBtn").addEventListener("click", () => {
+        sfx.playPaperRustle();
+        document.getElementById("hintRevealBox").classList.toggle("hidden");
+      });
+
+      // 暗号验证提交
+      document.getElementById("passcodeForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = document.getElementById("passcodeInput").value.trim().toLowerCase();
+        if (val === CONFIG.passcode.trim().toLowerCase()) {
+          sfx.playUnlockArpeggio();
+          sfx.startMusic();
+          const r = gateCard.getBoundingClientRect();
+          burstSparkles(r.left + r.width / 2, r.top + r.height / 2, 36);
+          goToStep(1);
+        } else {
+          showToast("暗号好像不太对哦，点上方提示看看吧～");
+          gateCard.classList.remove("animate-shake");
+          void gateCard.offsetWidth;
+          gateCard.classList.add("animate-shake");
+        }
+      });
+
+      // 顶部导航与八音盒
+      document.querySelectorAll(".step-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const target = Number(pill.dataset.stepNav);
+          if (target <= state.maxUnlockedStep) goToStep(target);
+        });
+      });
+      document.getElementById("musicToggleBtn").addEventListener("click", () => sfx.toggleMusic());
+
+      // Step 1: 火漆印（同时支持轻点 & 长按充能拆封）
+      const waxBtn = document.getElementById("waxSealBtn");
+      const progressRing = document.getElementById("waxProgressRing");
+      const envelopeBox = document.getElementById("envelopeBox");
+      let holdTimer = null;
+      let holdProgress = 0;
+
+      function completeEnvelopeOpen() {
+        if (state.letterOpened) return;
+        state.letterOpened = true;
+        clearInterval(holdTimer);
+        progressRing.style.strokeDashoffset = "0";
+        sfx.startMusic();
+        sfx.playWaxCrack();
+
+        const r = waxBtn.getBoundingClientRect();
+        burstSparkles(r.left + r.width / 2, r.top + r.height / 2, 30);
+
+        waxBtn.style.opacity = "0";
+        waxBtn.style.transform = "translate(-50%, -50%) scale(1.25)";
+        envelopeBox.classList.add("envelope-opened");
+
+        setTimeout(() => {
+          document.getElementById("envelopeContainer").classList.add("hidden");
+          const lc = document.getElementById("letterContainer");
+          lc.classList.remove("hidden");
+          lc.classList.add("flex", "step-active");
+          sfx.playPaperRustle();
+          // 段落逐行淡入
+          document.querySelectorAll(".letter-para").forEach((p, i) => {
+            setTimeout(() => p.classList.add("revealed"), 260 + i * 420);
+          });
+        }, 720);
+      }
+
+      waxBtn.addEventListener("pointerdown", () => {
+        if (state.letterOpened) return;
+        holdProgress = 0;
+        clearInterval(holdTimer);
+        holdTimer = setInterval(() => {
+          holdProgress += 12;
+          progressRing.style.strokeDashoffset = String(220 - (220 * Math.min(100, holdProgress)) / 100);
+          if (holdProgress >= 100) completeEnvelopeOpen();
+        }, 35);
+      });
+      waxBtn.addEventListener("pointerup", () => {
+        clearInterval(holdTimer);
+        if (!state.letterOpened) completeEnvelopeOpen();
+      });
+      waxBtn.addEventListener("pointerleave", () => {
+        clearInterval(holdTimer);
+        if (!state.letterOpened) progressRing.style.strokeDashoffset = "220";
+      });
+
+      // 点击信纸快速展示全部段落
+      document.getElementById("letterPaper").addEventListener("click", (e) => {
+        if (e.target.closest("#letterPolaroidBtn")) return;
+        document.querySelectorAll(".letter-para").forEach((p) => p.classList.add("revealed"));
+      });
+
+      // 拍立得放大与 3D 翻转查看背面悄悄话
+      const polaroidModal = document.getElementById("polaroidModal");
+      const polaroidFlipBox = document.getElementById("polaroidFlipBox");
+      function openPolaroidModal() {
+        polaroidFlipBox.classList.remove("polaroid-flipped");
+        polaroidModal.classList.remove("hidden");
+        polaroidModal.classList.add("flex");
+        sfx.playPaperRustle();
+      }
+      document.getElementById("letterPolaroidBtn").addEventListener("click", openPolaroidModal);
+      document.getElementById("finalePolaroidBtn").addEventListener("click", openPolaroidModal);
+      polaroidFlipBox.addEventListener("click", () => {
+        polaroidFlipBox.classList.toggle("polaroid-flipped");
+        sfx.playPaperRustle();
+      });
+      document.getElementById("closePolaroidModalBtn").addEventListener("click", () => {
+        polaroidModal.classList.add("hidden");
+        polaroidModal.classList.remove("flex");
+      });
+
+      // Step 1 -> Step 2
+      document.getElementById("toStep2Btn").addEventListener("click", () => {
+        renderCoupons();
+        goToStep(2);
+      });
+
+      // Step 2: 一键全部拆开
+      document.getElementById("flipAllBtn").addEventListener("click", () => {
+        CONFIG.coupons.forEach((c) => state.flippedCoupons.add(c.id));
+        sfx.playCouponFlip();
+        renderCoupons();
+        showToast("6 张圣诞特权券已全部拆开啦 ♥");
+      });
+
+      // Step 2: 礼券详情 3D 倾斜反光与复制兑换暗号
+      const tiltCard = document.getElementById("tiltTicketCard");
+      const glare = document.getElementById("ticketGlare");
+      tiltCard.addEventListener("pointermove", (e) => {
+        const r = tiltCard.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        tiltCard.style.transform = `perspective(800px) rotateX(${(py - 0.5) * -14}deg) rotateY(${(px - 0.5) * 14}deg)`;
+        glare.style.opacity = "1";
+        glare.style.background = `radial-gradient(circle at ${px * 100}% ${py * 100}%, rgba(255,242,204,0.7), transparent 58%)`;
+      });
+      tiltCard.addEventListener("pointerleave", () => {
+        tiltCard.style.transform = "perspective(800px) rotateX(0deg) rotateY(0deg)";
+        glare.style.opacity = "0";
+      });
+
+      document.getElementById("copyRedeemBtn").addEventListener("click", () => {
+        const coupon = CONFIG.coupons.find((c) => c.id === state.activeDetailCouponId);
+        if (!coupon) return;
+        copyToClipboard(coupon.redeemMsg);
+        state.redeemedCoupons.add(coupon.id);
+        document.getElementById("detailRedeemedBadge").classList.remove("hidden");
+        sfx.playStampThud();
+        renderCoupons();
+        showToast("已复制兑换暗号！快发给我核销吧 💌");
+      });
+
+      document.getElementById("closeTicketDetailBtn").addEventListener("click", () => {
+        document.getElementById("ticketDetailModal").classList.add("hidden");
+        document.getElementById("ticketDetailModal").classList.remove("flex");
+      });
+
+      // 卡包弹窗
+      const walletModal = document.getElementById("walletModal");
+      function openWallet() {
+        renderWalletModal();
+        walletModal.classList.remove("hidden");
+        walletModal.classList.add("flex");
+      }
+      document.getElementById("openWalletStep2Btn").addEventListener("click", openWallet);
+      document.getElementById("finaleWalletBtn").addEventListener("click", () => {
+        document.getElementById("finaleModal").classList.add("hidden");
+        document.getElementById("finaleModal").classList.remove("flex");
+        openWallet();
+      });
+      document.getElementById("closeWalletBtn").addEventListener("click", () => {
+        walletModal.classList.add("hidden");
+        walletModal.classList.remove("flex");
+      });
+
+      // Step 2 -> Step 3
+      document.getElementById("toStep3Btn").addEventListener("click", () => {
+        goToStep(3);
+      });
+
+      // Step 3: 水晶球点击 + 摩擦玻璃搅动雪花 + 手机摇一摇
+      const globeSphere = document.getElementById("globeSphere");
+      let isRubbing = false;
+      let rubDist = 0;
+
+      globeSphere.addEventListener("pointerdown", () => { isRubbing = true; rubDist = 0; });
+      globeSphere.addEventListener("pointermove", (e) => {
+        if (!isRubbing) return;
+        rubDist += Math.abs(e.movementX) + Math.abs(e.movementY);
+        globeSwirl = Math.min(5.5, globeSwirl + 0.35);
+      });
+      globeSphere.addEventListener("pointerup", () => {
+        if (!isRubbing) return;
+        isRubbing = false;
+        triggerGlobeAdvance();
+      });
+      globeSphere.addEventListener("pointerleave", () => { isRubbing = false; });
+
+      if (window.DeviceMotionEvent) {
+        window.addEventListener("devicemotion", (e) => {
+          if (state.currentStep !== 3) return;
+          const acc = e.accelerationIncludingGravity;
+          if (!acc) return;
+          const mag = Math.abs(acc.x || 0) + Math.abs(acc.y || 0) + Math.abs(acc.z || 0);
+          const now = Date.now();
+          if (mag > 28 && now - state.lastShakeTime > 1200) {
+            state.lastShakeTime = now;
+            triggerGlobeAdvance();
+          }
+        });
+      }
+
+      // 终极祝福弹窗按钮
+      const finaleModal = document.getElementById("finaleModal");
+      document.getElementById("reopenFinaleBtn").addEventListener("click", () => {
+        finaleModal.classList.remove("hidden");
+        finaleModal.classList.add("flex");
+        launchFireworkShow();
+      });
+      document.getElementById("closeFinaleBtn").addEventListener("click", () => {
+        finaleModal.classList.add("hidden");
+        finaleModal.classList.remove("flex");
+      });
+      document.getElementById("backToGlobeBtn").addEventListener("click", () => {
+        finaleModal.classList.add("hidden");
+        finaleModal.classList.remove("flex");
+      });
+      document.getElementById("launchFireworksBtn").addEventListener("click", launchFireworkShow);
+    }
+
+    window.onload = function () {
+      initAmbientSnow();
+      initFxCanvas();
+      initSnowGlobeCanvas();
+      showGlobeSceneAndBlessing(0, false);
+      renderPedestalGems();
+      bindEvents();
+    };
+  </script>
+</body>
+</html>
