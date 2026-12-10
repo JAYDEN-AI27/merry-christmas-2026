@@ -68,6 +68,135 @@
       font-family: "Noto Serif SC", Georgia, serif;
     }
 
+    /* ============================================================
+       0ms 纯 CSS 复古圣诞开场加载幕布（不依赖 Tailwind CDN，零白屏）
+    ============================================================ */
+    #preloaderScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 35%, #163026 0%, #0B1712 58%, #060D0A 100%);
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    #preloaderScreen.preloader-done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .preloader-emblem {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .preloader-ring-outer {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid rgba(243, 208, 142, 0.18);
+      border-top-color: #FFF2CC;
+      border-right-color: #D9AE62;
+      animation: spinCW 2.4s linear infinite;
+    }
+    .preloader-ring-inner {
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(243, 208, 142, 0.48);
+      border-bottom-color: #FFF2CC;
+      animation: spinCCW 3.4s linear infinite;
+    }
+    .preloader-star {
+      font-size: 26px;
+      color: #FFF2CC;
+      text-shadow: 0 0 18px rgba(243, 208, 142, 0.85);
+      animation: preloaderPulse 1.8s ease-in-out infinite;
+    }
+    .preloader-title {
+      font-size: 11px;
+      letter-spacing: 0.34em;
+      color: #F3D08E;
+      text-transform: uppercase;
+      margin: 0 0 10px 0;
+      font-family: Georgia, serif;
+    }
+    .preloader-status {
+      font-size: 13px;
+      color: #F5EFE6;
+      letter-spacing: 0.12em;
+      min-height: 22px;
+      text-align: center;
+      margin: 0 0 18px 0;
+      transition: opacity 0.25s ease;
+    }
+    .preloader-bar-track {
+      width: 196px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(243, 208, 142, 0.16);
+      overflow: hidden;
+    }
+    .preloader-bar-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #C89B54, #FFF2CC, #F3D08E);
+      box-shadow: 0 0 10px rgba(255, 242, 204, 0.7);
+      transition: width 0.35s ease-out;
+    }
+    @keyframes spinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes preloaderPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.75; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+
+    /* 暗号通过后的推门过渡纱幕 */
+    #transitionCurtain {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 45%, rgba(22, 48, 38, 0.96) 0%, rgba(6, 13, 10, 0.98) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    #transitionCurtain.curtain-visible {
+      display: flex;
+      opacity: 1;
+    }
+
+    /* 拍立得合照冲洗骨架屏闪烁 */
+    @keyframes photoDevelopShimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .photo-skeleton {
+      background: linear-gradient(110deg, #0E221A 25%, #1A3A2D 50%, #0E221A 75%);
+      background-size: 200% 100%;
+      animation: photoDevelopShimmer 1.6s ease-in-out infinite;
+    }
+
     /* 1. 奢华复古天鹅绒与纸张微噪点层 */
     .velvet-grain {
       position: fixed;
@@ -433,6 +562,31 @@
 
 <body class="relative min-h-[100dvh] flex flex-col">
 
+  <!-- 0ms 复古圣诞开场加载幕布 -->
+  <div id="preloaderScreen" role="status" aria-live="polite">
+    <div class="preloader-emblem">
+      <div class="preloader-ring-outer"></div>
+      <div class="preloader-ring-inner"></div>
+      <span class="preloader-star">❄</span>
+    </div>
+    <p class="preloader-title">MERRY CHRISTMAS · 2026</p>
+    <p id="preloaderStatus" class="preloader-status">正在为你点亮圣诞冬夜的暖灯...</p>
+    <div class="preloader-bar-track">
+      <div id="preloaderBar" class="preloader-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- 暗号通过后的推门过渡纱幕 -->
+  <div id="transitionCurtain" aria-hidden="true">
+    <div class="preloader-emblem" style="width: 78px; height: 78px; margin-bottom: 18px;">
+      <div class="preloader-ring-outer"></div>
+      <div class="preloader-ring-inner"></div>
+      <span class="preloader-star" style="font-size: 22px;">✦</span>
+    </div>
+    <p class="font-serif text-lg font-bold foil-text tracking-widest mb-2">暗号正确 ✨</p>
+    <p class="text-xs text-foil-200/85 tracking-[0.2em]">正在为你推开圣诞冬夜的大门...</p>
+  </div>
+
   <!-- 背景氛围层：暖炉微光 + 漂浮散景光斑 + 天鹅绒微噪点 -->
   <div class="hearth-glow"></div>
   <div class="bokeh-orb w-28 h-28 top-[18%] left-[8%]" style="animation-delay: 0s;"></div>
@@ -613,7 +767,7 @@
             />
           </div>
 
-          <button type="submit" class="btn-luxury w-full py-3.5 rounded-2xl text-cream font-semibold text-sm tracking-[0.2em] transition active:scale-[0.98]">
+          <button id="passcodeSubmitBtn" type="submit" class="btn-luxury w-full py-3.5 rounded-2xl text-cream font-semibold text-sm tracking-[0.2em] transition active:scale-[0.98] flex items-center justify-center gap-2">
             ✨ 开启圣诞冬夜
           </button>
         </form>
@@ -674,7 +828,7 @@
           </div>
         </div>
 
-        <p class="mt-7 text-xs tracking-[0.18em] text-foil-300/90 animate-pulse">
+        <p id="envelopeHintText" class="mt-7 text-xs tracking-[0.18em] text-foil-300/90 animate-pulse">
           轻点或长按火漆印 · 感受温度拆封
         </p>
       </div>
@@ -692,7 +846,7 @@
             <!-- 半透明金色和纸胶带 -->
             <div class="absolute -top-2.5 left-1/2 -translate-x-1/2 w-16 h-5 rounded-sm z-20 -rotate-2 bg-foil-300/65 shadow-sm backdrop-blur-[1px]"></div>
             <button id="letterPolaroidBtn" type="button" class="w-full bg-[#FFFDF9] p-2.5 pb-6 rounded-[3px] shadow-[0_12px_28px_rgba(44,34,30,0.24)] -rotate-2 hover:rotate-0 transition-transform duration-300 text-left cursor-pointer relative z-10">
-              <div id="letterPhotoSlot" class="w-full aspect-[4/3] bg-emeraldDeep-900 rounded-[2px] overflow-hidden flex items-center justify-center"></div>
+              <div id="letterPhotoSlot" class="relative w-full aspect-[4/3] bg-emeraldDeep-900 rounded-[2px] overflow-hidden flex items-center justify-center"></div>
               <p id="letterPhotoCaption" class="mt-2 text-center text-[11px] tracking-wider text-ink/75"></p>
               <span class="block text-center text-[10px] text-burgundy-700/80 mt-0.5">↻ 点击翻转查看背面秘密</span>
             </button>
@@ -833,7 +987,7 @@
         <div class="polaroid-inner">
           <!-- 正面：合照 -->
           <div class="polaroid-face bg-[#FFFDF9] p-3.5 pb-10 rounded-md shadow-2xl flex flex-col">
-            <div id="modalPolaroidPhoto" class="w-full flex-1 bg-emeraldDeep-900 rounded-[2px] overflow-hidden flex items-center justify-center"></div>
+            <div id="modalPolaroidPhoto" class="relative w-full flex-1 bg-emeraldDeep-900 rounded-[2px] overflow-hidden flex items-center justify-center"></div>
             <p id="modalPolaroidCaption" class="mt-3 text-center font-serif text-xs tracking-widest text-ink/80"></p>
           </div>
           <!-- 背面：手写秘密 -->
@@ -929,7 +1083,7 @@
       <!-- 可点击翻转的合照 -->
       <button id="finalePolaroidBtn" type="button" class="relative mx-auto my-5 w-48 block bg-[#FFFDF9] p-2 pb-6 rounded-sm shadow-lg -rotate-1 hover:rotate-0 transition">
         <div class="absolute -top-2.5 left-1/2 -translate-x-1/2 w-14 h-4 rounded-sm z-20 rotate-2 bg-foil-300/65"></div>
-        <div id="finalePhotoSlot" class="w-full aspect-[4/3] bg-emeraldDeep-900 rounded-[2px] overflow-hidden flex items-center justify-center"></div>
+        <div id="finalePhotoSlot" class="relative w-full aspect-[4/3] bg-emeraldDeep-900 rounded-[2px] overflow-hidden flex items-center justify-center"></div>
         <p id="finalePhotoCaption" class="mt-2 text-center font-serif text-[11px] tracking-wider text-ink/75"></p>
       </button>
 
@@ -1045,6 +1199,63 @@
         "✨ 第七次心愿 · 终极圣诞祝福 ✨\n\n宝宝，圣诞快乐！\n如果水晶球真的能实现一个愿望，我希望往后余生的每一个春夏秋冬，你我都能一直像现在这样自由、灿烂、被爱紧紧包围。\n谢谢你出现在我的生命里，我永远爱你 ♥"
       ]
     };
+
+    /***********************************************************************
+     * ✨ 开场加载动画控制器（最少 1.1s 仪式感，最多 2.4s 兜底绝不卡死）
+     ***********************************************************************/
+    (function initPreloader() {
+      const screen = document.getElementById("preloaderScreen");
+      const statusEl = document.getElementById("preloaderStatus");
+      const barEl = document.getElementById("preloaderBar");
+      if (!screen || !statusEl || !barEl) return;
+
+      const messages = [
+        "正在为你点亮圣诞冬夜的暖灯...",
+        "正在封上酒红色火漆印...",
+        "正在悄悄藏好 6 张专属礼券与水晶球...",
+        "一切准备就绪，圣诞快乐 ✨"
+      ];
+      let msgIdx = 0;
+      let finished = false;
+      const startTime = Date.now();
+
+      barEl.style.width = "22%";
+
+      const msgTimer = setInterval(() => {
+        if (finished) return;
+        msgIdx = Math.min(msgIdx + 1, messages.length - 1);
+        statusEl.style.opacity = "0";
+        setTimeout(() => {
+          statusEl.textContent = messages[msgIdx];
+          statusEl.style.opacity = "1";
+        }, 160);
+        const pct = Math.min(92, 22 + msgIdx * 24);
+        barEl.style.width = pct + "%";
+      }, 550);
+
+      function dismissPreloader() {
+        if (finished) return;
+        finished = true;
+        clearInterval(msgTimer);
+        statusEl.textContent = messages[messages.length - 1];
+        barEl.style.width = "100%";
+        setTimeout(() => {
+          screen.classList.add("preloader-done");
+          setTimeout(() => {
+            if (screen.parentNode) screen.style.display = "none";
+          }, 650);
+        }, 280);
+      }
+
+      window.addEventListener("load", () => {
+        const elapsed = Date.now() - startTime;
+        const remain = Math.max(0, 1100 - elapsed);
+        setTimeout(dismissPreloader, remain);
+      });
+
+      // 最长 2.4 秒强制收起，防止弱网或外链字体阻塞
+      setTimeout(dismissPreloader, 2400);
+    })();
 
     /***********************************************************************
      * 🎵 程序化 Web Audio 圣诞八音盒 + 触感交互音效引擎
@@ -1299,7 +1510,9 @@
       activeGlobeSceneIdx: 0,
       goldenSnowMode: false,
       lastShakeTime: 0,
-      windX: 0
+      windX: 0,
+      isCheckingPasscode: false,
+      initialized: false
     };
 
     let toastTimer = null;
@@ -1355,15 +1568,43 @@
       `;
     }
 
+    // 拍立得合照挂载（带“正在冲洗合照”骨架屏等待效果）
     function mountPhoto(el) {
       if (!el) return;
       el.innerHTML = "";
+
+      const placeholder = document.createElement("div");
+      placeholder.className = "photo-skeleton absolute inset-0 flex flex-col items-center justify-center gap-1.5 text-foil-200/85 z-10";
+      placeholder.innerHTML = `
+        <svg class="w-4 h-4 animate-spin text-foil-300" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" stroke-opacity="0.25"></circle>
+          <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <span class="text-[10px] tracking-widest">📷 正在冲洗合照...</span>
+      `;
+      el.appendChild(placeholder);
+
       const img = document.createElement("img");
       img.src = CONFIG.photoUrl;
       img.alt = "我们的圣诞合照";
-      img.className = "w-full h-full object-cover";
-      img.onerror = () => { el.innerHTML = getFallbackCoupleSvg(); };
+      img.className = "w-full h-full object-cover opacity-0 transition-opacity duration-500";
+
+      const revealImage = () => {
+        if (placeholder.parentNode) placeholder.remove();
+        img.classList.remove("opacity-0");
+        img.classList.add("opacity-100");
+      };
+
+      img.onload = revealImage;
+      img.onerror = () => {
+        if (placeholder.parentNode) placeholder.remove();
+        el.innerHTML = getFallbackCoupleSvg();
+      };
+
       el.appendChild(img);
+      if (img.complete && img.naturalWidth > 0) {
+        revealImage();
+      }
     }
 
     function goToStep(stepNum) {
@@ -2011,6 +2252,7 @@
       document.getElementById("finalePhotoCaption").textContent = CONFIG.photoCaption;
 
       const bodyEl = document.getElementById("letterBodyEl");
+      bodyEl.innerHTML = "";
       CONFIG.letterParagraphs.forEach((txt) => {
         const p = document.createElement("p");
         p.className = "letter-para";
@@ -2054,22 +2296,67 @@
         document.getElementById("hintRevealBox").classList.toggle("hidden");
       });
 
-      // 暗号验证提交
-      document.getElementById("passcodeForm").addEventListener("submit", (e) => {
+      // 暗号验证提交（修复数组校验 + 防连点 + 核对中动效 + 推门过渡幕布）
+      const passcodeForm = document.getElementById("passcodeForm");
+      const passcodeInput = document.getElementById("passcodeInput");
+      const submitBtn = document.getElementById("passcodeSubmitBtn");
+      const curtain = document.getElementById("transitionCurtain");
+
+      passcodeForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        const val = document.getElementById("passcodeInput").value.trim().toLowerCase();
-        if (val === CONFIG.passcode.trim().toLowerCase()) {
-          sfx.playUnlockArpeggio();
-          sfx.startMusic();
-          const r = gateCard.getBoundingClientRect();
-          burstSparkles(r.left + r.width / 2, r.top + r.height / 2, 36);
-          goToStep(1);
-        } else {
-          showToast("暗号好像不太对哦，点上方提示看看吧～");
-          gateCard.classList.remove("animate-shake");
-          void gateCard.offsetWidth;
-          gateCard.classList.add("animate-shake");
-        }
+        if (state.isCheckingPasscode) return;
+
+        passcodeInput.blur();
+        sfx.unlock();
+
+        const val = passcodeInput.value.trim().toLowerCase();
+        const validCodes = (Array.isArray(CONFIG.passcode) ? CONFIG.passcode : [CONFIG.passcode])
+          .map((c) => String(c).trim().toLowerCase())
+          .filter(Boolean);
+
+        state.isCheckingPasscode = true;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `
+          <svg class="w-4 h-4 animate-spin text-foil-100" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.2" stroke-opacity="0.28"></circle>
+            <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+          </svg>
+          <span>正在核对专属暗号...</span>
+        `;
+
+        setTimeout(() => {
+          if (validCodes.includes(val)) {
+            sfx.playUnlockArpeggio();
+            sfx.startMusic();
+            const r = gateCard.getBoundingClientRect();
+            burstSparkles(r.left + r.width / 2, r.top + r.height / 2, 36);
+            submitBtn.innerHTML = `<span>暗号正确 · 正在开启 ✨</span>`;
+
+            if (curtain) {
+              curtain.style.display = "flex";
+              requestAnimationFrame(() => curtain.classList.add("curtain-visible"));
+            }
+
+            setTimeout(() => {
+              goToStep(1);
+              if (curtain) {
+                curtain.classList.remove("curtain-visible");
+                setTimeout(() => { curtain.style.display = "none"; }, 450);
+              }
+              state.isCheckingPasscode = false;
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = `✨ 开启圣诞冬夜`;
+            }, 850);
+          } else {
+            state.isCheckingPasscode = false;
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = `✨ 开启圣诞冬夜`;
+            showToast("暗号好像不太对哦，点上方提示看看吧～");
+            gateCard.classList.remove("animate-shake");
+            void gateCard.offsetWidth;
+            gateCard.classList.add("animate-shake");
+          }
+        }, 520);
       });
 
       // 顶部导航与八音盒
@@ -2081,10 +2368,11 @@
       });
       document.getElementById("musicToggleBtn").addEventListener("click", () => sfx.toggleMusic());
 
-      // Step 1: 火漆印（同时支持轻点 & 长按充能拆封）
+      // Step 1: 火漆印（同时支持轻点 & 长按充能拆封 + 拆封等待提示 + pointercancel 兜底）
       const waxBtn = document.getElementById("waxSealBtn");
       const progressRing = document.getElementById("waxProgressRing");
       const envelopeBox = document.getElementById("envelopeBox");
+      const envelopeHintText = document.getElementById("envelopeHintText");
       let holdTimer = null;
       let holdProgress = 0;
 
@@ -2093,6 +2381,9 @@
         state.letterOpened = true;
         clearInterval(holdTimer);
         progressRing.style.strokeDashoffset = "0";
+        if (envelopeHintText) {
+          envelopeHintText.textContent = "正在拆开冬夜来信...";
+        }
         sfx.startMusic();
         sfx.playWaxCrack();
 
@@ -2131,6 +2422,10 @@
         if (!state.letterOpened) completeEnvelopeOpen();
       });
       waxBtn.addEventListener("pointerleave", () => {
+        clearInterval(holdTimer);
+        if (!state.letterOpened) progressRing.style.strokeDashoffset = "220";
+      });
+      waxBtn.addEventListener("pointercancel", () => {
         clearInterval(holdTimer);
         if (!state.letterOpened) progressRing.style.strokeDashoffset = "220";
       });
@@ -2280,14 +2575,21 @@
       document.getElementById("launchFireworksBtn").addEventListener("click", launchFireworkShow);
     }
 
-    window.onload = function () {
+    function bootApp() {
+      if (state.initialized) return;
+      state.initialized = true;
       initAmbientSnow();
       initFxCanvas();
       initSnowGlobeCanvas();
       showGlobeSceneAndBlessing(0, false);
       renderPedestalGems();
       bindEvents();
-    };
+    }
+
+    document.addEventListener("DOMContentLoaded", bootApp);
+    if (document.readyState === "interactive" || document.readyState === "complete") {
+      bootApp();
+    }
   </script>
 </body>
 </html>
